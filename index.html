@@ -87,6 +87,93 @@ body.auth-locked #student-login button[onclick="studentSignIn()"] {
   background: linear-gradient(90deg, #2878ff, #604dff);
   box-shadow: 0 5px 22px #2878ff55;
 }
+  /* CAMPUSCONNECT PREMIUM LOGIN */
+body.login-mode {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 10%, #183d75, transparent 40%),
+    linear-gradient(135deg, #020817, #0b1933, #102b50) !important;
+}
+
+body.login-mode header,
+body.login-mode nav,
+body.login-mode #intro-screen {
+  display: none !important;
+}
+
+body.login-mode main {
+  min-height: 100vh;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 20px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.login-mode #student-login {
+  display: block !important;
+  width: 100%;
+  max-width: 430px;
+  padding: 35px 28px !important;
+  border: 1px solid #ffffff25 !important;
+  border-radius: 25px !important;
+  background: rgba(11, 25, 51, .92) !important;
+  box-shadow: 0 20px 70px #0009 !important;
+  animation: loginReveal .7s ease;
+}
+
+body.login-mode #student-login h2 {
+  text-align: center;
+  font-size: 29px;
+  margin: 20px 0 10px;
+}
+
+body.login-mode #student-login p {
+  text-align: center;
+  color: #a9c5ed !important;
+  line-height: 1.6;
+}
+
+body.login-mode #student-login label {
+  color: #d8e7ff !important;
+}
+
+body.login-mode #student-login input {
+  background: #15294a !important;
+  color: white !important;
+  border: 1px solid #34527d !important;
+  border-radius: 12px !important;
+  padding: 15px !important;
+}
+
+body.login-mode #student-login button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 15px !important;
+  border-radius: 12px !important;
+}
+
+body.login-mode #student-login button[onclick="studentSignIn()"] {
+  background: linear-gradient(90deg, #2878ff, #604dff) !important;
+  box-shadow: 0 5px 22px #2878ff55;
+}
+
+body.login-mode #student-login button[onclick="studentSignUp()"] {
+  background: #176b52 !important;
+}
+
+.login-logo {
+  display: block;
+  width: 115px;
+  height: auto;
+  margin: 0 auto;
+}
+
+@keyframes loginReveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 </style>
 <style>
 /* CINEMATIC CAMPUSCONNECT INTRO */
@@ -691,45 +778,39 @@ style="width:280px;max-width:85%;height:auto;margin-bottom:12px;"><h1>EastPoint 
 </section>
 <section id="student-login" class="card hidden">
 
-  <h2>🎓 Student Login</h2>
+  <img class="login-logo"
+       src="https://epcet.edu.in/wp-content/uploads/2023/09/epcetwhite.png"
+       alt="East Point Logo">
 
-  <p>
-    Login to access student features and your Lost & Found reports.
-  </p>
+  <h2>Welcome to CampusConnect</h2>
+
+  <p>Your campus. Your connections. Your journey starts here.</p>
 
   <label>Student Email</label>
-  <input
-    type="email"
-    id="student-email"
-    placeholder="Enter your email"
-  >
+  <input type="email" id="student-email"
+         placeholder="Enter your student email">
 
   <label>Password</label>
-  <input
-    type="password"
-    id="student-password"
-    placeholder="Enter your password"
-  >
+  <input type="password" id="student-password"
+         placeholder="Enter your password">
 
-  <button onclick="studentSignIn()">
-    LOGIN
-  </button>
+  <button onclick="studentSignIn()">SIGN IN →</button>
 
-  <button
-    onclick="toggleStudentPassword()"
-    style="background:#334d75;"
-  >
+  <button onclick="toggleStudentPassword()"
+          style="background:#334d75;">
     SHOW PASSWORD
   </button>
 
-  <button
-    onclick="studentSignUp()"
-    style="background:#1b8f5a;"
-  >
+  <button onclick="studentSignUp()"
+          style="background:#176b52;">
     CREATE ACCOUNT
   </button>
 
   <p id="auth-message" style="margin-top:15px;"></p>
+
+  <p style="font-size:12px;margin-top:20px;">
+    EAST POINT • STUDENT COMMUNITY
+  </p>
 
 </section>
 </main>
@@ -840,11 +921,20 @@ supabaseClient.auth.onAuthStateChange((_event, session) => {
   updateLoginStatus(session);
 });
 function show(id) {
-  document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+  document.querySelectorAll('main section').forEach(s => {
+    s.classList.add('hidden');
+  });
+
   const section = document.getElementById(id);
+
   if (section) {
     section.classList.remove('hidden');
   }
+
+  document.body.classList.toggle(
+    'login-mode',
+    id === 'student-login'
+  );
 }
 function calculate(){
 
