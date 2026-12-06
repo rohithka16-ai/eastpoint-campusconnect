@@ -798,7 +798,12 @@ style="width:280px;max-width:85%;height:auto;margin-bottom:12px;"><h1>EastPoint 
          placeholder="Enter your password">
 
   <button onclick="studentSignIn()">SIGN IN →</button>
-
+  <button onclick="studentForgotPassword()"
+        style="background:transparent !important;
+        border:1px solid #5475a5 !important;
+        box-shadow:none !important;">
+  FORGOT PASSWORD?
+</button>
   <button onclick="toggleStudentPassword()"
           style="background:#334d75;">
     SHOW PASSWORD
@@ -911,7 +916,28 @@ async function studentSignIn() {
   updateLoginStatus(data.session);
   authMessage("Login successful!");
 }
+async function studentForgotPassword() {
+  const email = document.getElementById("student-email").value.trim();
 
+  if (!email) {
+    return authMessage("Enter your registered email first.", true);
+  }
+
+  authMessage("Sending password reset email...");
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(
+    email,
+    {
+      redirectTo: "https://rohithka16-ai.github.io/eastpoint-campusconnect/"
+    }
+  );
+
+  if (error) {
+    return authMessage(error.message, true);
+  }
+
+  authMessage("Password reset email sent! Check your inbox.");
+}
 async function studentSignOut() {
   const { error } = await supabaseClient.auth.signOut();
 
