@@ -826,6 +826,31 @@ style="width:280px;max-width:85%;height:auto;margin-bottom:12px;"><h1>EastPoint 
   </p>
 
 </section>
+  <section id="password-reset" class="card hidden">
+
+  <img class="login-logo"
+       src="https://epcet.edu.in/wp-content/uploads/2023/09/epcetwhite.png"
+       alt="East Point Logo">
+
+  <h2>Set New Password</h2>
+
+  <p>Choose a new password for your CampusConnect account.</p>
+
+  <label>New Password</label>
+  <input type="password" id="new-password"
+         placeholder="Enter new password">
+
+  <label>Confirm New Password</label>
+  <input type="password" id="confirm-password"
+         placeholder="Confirm new password">
+
+  <button onclick="updateStudentPassword()">
+    UPDATE PASSWORD
+  </button>
+
+  <p id="reset-message" style="margin-top:15px;"></p>
+
+  </section>
 </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
