@@ -174,6 +174,9 @@ body.login-mode #student-login button[onclick="studentSignUp()"] {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
+  body.login-mode #campus-pet {
+  display: none !important;
+}
 </style>
 <style>
 /* CINEMATIC CAMPUSCONNECT INTRO */
@@ -807,7 +810,12 @@ style="width:280px;max-width:85%;height:auto;margin-bottom:12px;"><h1>EastPoint 
   </button>
 
   <p id="auth-message" style="margin-top:15px;"></p>
-
+  <button
+  onclick="show('home')"
+  style="background:#263c5e !important;border:1px solid #5475a5 !important;"
+>
+  ← BACK TO CAMPUS
+</button>
   <p style="font-size:12px;margin-top:20px;">
     EAST POINT • STUDENT COMMUNITY
   </p>
