@@ -553,53 +553,59 @@ style="width:280px;max-width:85%;height:auto;margin-bottom:12px;"><h1>EastPoint 
 </section>
 
 
+
 <section id="attendance" class="card hidden">
   <p style="color:#70aaff;letter-spacing:3px;font-size:11px;">CAMPUSCONNECT • ACADEMIC TRACKER</p>
   <h2 style="font-size:29px;">My Attendance</h2>
-  <p>Record each class as it happens. Your attendance is saved on this device, including when you are offline.</p>
+  <p>Track your subjects, mark daily attendance and stay above 75%.</p>
 
-  <div class="item" style="margin:18px 0;background:#10264a;">
-    <small>OVERALL ATTENDANCE</small>
-    <h2 id="att-overall-percent" style="font-size:38px;margin:8px 0;">0.00%</h2>
-    <p id="att-overall-count">0 attended out of 0 counted classes</p>
+  <div class="item" style="margin:18px 0;background:linear-gradient(135deg,#10264a,#173d70);padding:20px;">
+    <small style="color:#b8d3fa;">OVERALL ATTENDANCE</small>
+    <h2 id="att-overall-percent" style="font-size:42px;margin:8px 0;color:white;">0.00%</h2>
+    <p id="att-overall-count">0 attended out of 0 classes</p>
+    <div style="height:8px;background:#ffffff30;border-radius:20px;overflow:hidden;margin:12px 0;">
+      <div id="att-overall-bar" style="height:100%;width:0%;background:#4ade80;"></div>
+    </div>
     <p id="att-overall-advice"></p>
   </div>
 
-  <div class="item">
-    <h3>＋ Add a Subject</h3>
-    <label>Subject name</label>
-    <input id="att-subject-name" placeholder="Example: Programming in C">
-    <label>Subject code (optional)</label>
-    <input id="att-subject-code" placeholder="Example: BCS101">
-    <button onclick="attAddSubject()">ADD SUBJECT</button>
+  <h3>Your Subjects</h3>
+  <p style="font-size:13px;">Mark Present or Absent after each class.</p>
+  <div id="att-subject-cards"></div>
+
+  <button onclick="attOpenAdd()" style="border-radius:30px;padding:14px 22px!important;">＋ ADD SUBJECT</button>
+
+  <div id="att-add-modal" style="display:none;position:fixed;inset:0;z-index:100000;background:#020817dd;padding:18px;overflow-y:auto;align-items:center;justify-content:center;">
+    <div class="item" style="width:100%;max-width:450px;margin:auto;background:#132746;padding:22px;border-radius:18px;">
+      <h3 id="att-modal-title">＋ Add a Subject</h3>
+
+      <label>Subject name</label>
+      <input id="att-subject-name" placeholder="Example: Programming in C">
+
+      <label>Total classes held so far</label>
+      <input id="att-baseline-total" type="number" min="0" step="1" placeholder="Example: 24">
+
+      <label>Classes attended so far</label>
+      <input id="att-baseline-attended" type="number" min="0" step="1" placeholder="Example: 20">
+
+      <p style="font-size:12px;color:#a9c5ed;">Enter your current attendance figures. New classes will be added when you mark them.</p>
+      <p id="att-modal-error" style="color:#ff9999;"></p>
+
+      <button onclick="attSaveSubject()">SAVE SUBJECT</button>
+      <button onclick="attCloseModal()" style="background:#52647e;">CANCEL</button>
+    </div>
   </div>
 
-  <div class="item">
-    <h3>Mark Daily Attendance</h3>
-    <label>Class date</label>
-    <input type="date" id="att-date">
-    <label>Subject</label>
-    <select id="att-subject-select">
-      <option value="">Add a subject first</option>
-    </select>
-    <p>Mark each lecture separately. You can record multiple lectures for the same subject on one day.</p>
-    <button onclick="attMark('present')" style="background:#16834a;">✓ PRESENT</button>
-    <button onclick="attMark('absent')" style="background:#b94747;">✕ ABSENT</button>
-    <button onclick="attMark('cancelled')" style="background:#52647e;">— CANCELLED</button>
-    <p id="att-entry-message"></p>
-  </div>
-
-  <h3>Subject-wise Summary</h3>
-  <div id="att-subject-summary"></div>
-
-  <h3>Attendance History</h3>
+  <h3 style="margin-top:28px;">Attendance History</h3>
   <label>Filter by subject</label>
   <select id="att-history-filter" onchange="attRenderHistory()">
     <option value="">All subjects</option>
   </select>
   <div id="att-history"></div>
-  <p style="font-size:12px;color:#9aabc4;">Attendance is currently saved on this device. Cloud backup will be added separately.</p>
+
+  <p style="font-size:12px;color:#9aabc4;">Attendance is saved locally on this device. Clearing browser data may erase it. No cloud backup is enabled.</p>
 </section>
+
 
 
 <section id="lost" class="card hidden">
@@ -1067,9 +1073,11 @@ async function updateStudentPassword() {
   document.getElementById("confirm-password").value = "";
 }
   
+
 const ATT_SUBJECTS_KEY = "cc-attendance-subjects-v1";
 const ATT_RECORDS_KEY = "cc-attendance-records-v1";
 const ATT_TARGET = 75;
+let attEditingSubjectId = null;
 
 function attRead(key) {
   try {
@@ -1092,186 +1100,282 @@ function attWrite(key, data) {
 
 function attToday() {
   const d = new Date();
-  const offset = d.getTimezoneOffset();
-  return new Date(d.getTime() - offset * 60000)
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
     .toISOString().slice(0, 10);
 }
 
-function attAddSubject() {
-  const nameInput = document.getElementById("att-subject-name");
-  const codeInput = document.getElementById("att-subject-code");
-  const name = nameInput.value.trim();
-  const code = codeInput.value.trim();
+function attOpenAdd() {
+  attEditingSubjectId = null;
+  document.getElementById("att-modal-title").textContent = "＋ Add a Subject";
+  document.getElementById("att-subject-name").value = "";
+  document.getElementById("att-baseline-total").value = "";
+  document.getElementById("att-baseline-attended").value = "";
+  document.getElementById("att-modal-error").textContent = "";
+  document.getElementById("att-add-modal").style.display = "flex";
+}
 
-  if (!name) {
-    alert("Enter a subject name.");
-    return;
-  }
+function attCloseModal() {
+  document.getElementById("att-add-modal").style.display = "none";
+}
 
+function attSaveSubject() {
+  const name = document.getElementById("att-subject-name").value.trim();
+  const total = Number(document.getElementById("att-baseline-total").value);
+  const attended = Number(document.getElementById("att-baseline-attended").value);
+  const error = document.getElementById("att-modal-error");
   const subjects = attRead(ATT_SUBJECTS_KEY);
 
-  if (subjects.some(s => s.name.toLowerCase() === name.toLowerCase())) {
-    alert("This subject already exists.");
+  if (!name) {
+    error.textContent = "Enter a subject name.";
     return;
   }
 
-  subjects.push({
-    id: Date.now().toString() + Math.random().toString(36).slice(2),
-    name,
-    code
-  });
+  if (!Number.isInteger(total) || total < 0 ||
+      !Number.isInteger(attended) || attended < 0 ||
+      attended > total) {
+    error.textContent = "Enter valid totals. Attended cannot exceed total classes.";
+    return;
+  }
+
+  if (subjects.some(s =>
+    s.name.toLowerCase() === name.toLowerCase() &&
+    s.id !== attEditingSubjectId
+  )) {
+    error.textContent = "This subject already exists.";
+    return;
+  }
+
+  if (attEditingSubjectId) {
+    const subject = subjects.find(s => s.id === attEditingSubjectId);
+    if (!subject) return;
+
+    subject.name = name;
+    subject.baselineTotal = total;
+    subject.baselineAttended = attended;
+  } else {
+    subjects.push({
+      id: Date.now().toString() + Math.random().toString(36).slice(2),
+      name,
+      baselineTotal: total,
+      baselineAttended: attended
+    });
+  }
 
   if (!attWrite(ATT_SUBJECTS_KEY, subjects)) return;
 
-  nameInput.value = "";
-  codeInput.value = "";
+  attCloseModal();
   attRender();
-  document.getElementById("att-subject-select").value =
-    subjects[subjects.length - 1].id;
 }
 
-function attMark(status) {
-  const date = document.getElementById("att-date").value;
-  const subjectId = document.getElementById("att-subject-select").value;
-  const message = document.getElementById("att-entry-message");
+function attEditSubject(id) {
+  const subject = attRead(ATT_SUBJECTS_KEY).find(s => s.id === id);
+  if (!subject) return;
 
-  if (!date || !subjectId) {
-    message.textContent = "Choose a date and subject first.";
-    return;
-  }
+  attEditingSubjectId = id;
+  document.getElementById("att-modal-title").textContent = "Edit Subject";
+  document.getElementById("att-subject-name").value = subject.name;
+  document.getElementById("att-baseline-total").value = subject.baselineTotal || 0;
+  document.getElementById("att-baseline-attended").value = subject.baselineAttended || 0;
+  document.getElementById("att-modal-error").textContent = "";
+  document.getElementById("att-add-modal").style.display = "flex";
+}
 
-  const subjects = attRead(ATT_SUBJECTS_KEY);
-  if (!subjects.some(s => s.id === subjectId)) {
-    message.textContent = "Please select a valid subject.";
-    return;
-  }
+function attDeleteSubject(id) {
+  if (!confirm("Delete this subject and all its attendance history?")) return;
 
-  const records = attRead(ATT_RECORDS_KEY);
+  const subjects = attRead(ATT_SUBJECTS_KEY).filter(s => s.id !== id);
+  const records = attRead(ATT_RECORDS_KEY).filter(r => r.subjectId !== id);
 
-  records.push({
-    id: Date.now().toString() + Math.random().toString(36).slice(2),
-    subjectId,
-    date,
-    status,
-    createdAt: Date.now()
-  });
-
+  if (!attWrite(ATT_SUBJECTS_KEY, subjects)) return;
   if (!attWrite(ATT_RECORDS_KEY, records)) return;
 
-  message.textContent = "Attendance recorded: " + status.toUpperCase();
   attRender();
 }
 
-function attStats(records) {
-  const counted = records.filter(
-    r => r.status === "present" || r.status === "absent"
+function attStats(subject, records) {
+  const baseTotal = Number(subject.baselineTotal) || 0;
+  const basePresent = Number(subject.baselineAttended) || 0;
+
+  const daily = records.filter(r =>
+    r.status === "present" || r.status === "absent"
   );
 
-  const present = counted.filter(r => r.status === "present").length;
-  const total = counted.length;
+  const present = basePresent +
+    daily.filter(r => r.status === "present").length;
+
+  const total = baseTotal + daily.length;
   const percentage = total ? (present / total) * 100 : 0;
 
   let advice = "No classes recorded yet.";
 
   if (total && percentage >= ATT_TARGET) {
-    const safeMisses = Math.max(
+    const misses = Math.max(
       0,
       Math.floor(present / 0.75 - total + 0.000001)
     );
-    advice = "You can miss " + safeMisses +
-      " more counted class(es) and remain at or above 75%.";
+    advice = "You can miss " + misses +
+      " more class(es) and stay at or above 75%.";
   } else if (total) {
-    const needed = Math.ceil(
-      (0.75 * total - present) / 0.25
-    );
+    const needed = Math.ceil((0.75 * total - present) / 0.25);
     advice = "Attend the next " + needed +
-      " counted classes without missing any to reach 75%.";
+      " classes without missing to reach 75%.";
   }
 
   return { present, total, percentage, advice };
+}
+
+function attMark(id, status) {
+  if (!["present", "absent"].includes(status)) return;
+
+  const subject = attRead(ATT_SUBJECTS_KEY).find(s => s.id === id);
+  if (!subject) return;
+
+  const records = attRead(ATT_RECORDS_KEY);
+
+  records.push({
+    id: Date.now().toString() + Math.random().toString(36).slice(2),
+    subjectId: id,
+    date: attToday(),
+    status,
+    createdAt: Date.now()
+  });
+
+  if (attWrite(ATT_RECORDS_KEY, records)) {
+    attRender();
+  }
 }
 
 function attRender() {
   const subjects = attRead(ATT_SUBJECTS_KEY);
   const records = attRead(ATT_RECORDS_KEY);
 
-  const overall = attStats(records);
+  const overallSubject = {
+    baselineTotal: subjects.reduce(
+      (n, s) => n + (Number(s.baselineTotal) || 0), 0
+    ),
+    baselineAttended: subjects.reduce(
+      (n, s) => n + (Number(s.baselineAttended) || 0), 0
+    )
+  };
+
+  const overall = attStats(overallSubject, records);
 
   document.getElementById("att-overall-percent").textContent =
     overall.percentage.toFixed(2) + "%";
 
   document.getElementById("att-overall-count").textContent =
-    overall.present + " attended out of " + overall.total +
-    " counted classes";
+    overall.present + " attended out of " + overall.total + " classes";
 
   document.getElementById("att-overall-advice").textContent =
     overall.advice;
 
-  const subjectSelect = document.getElementById("att-subject-select");
-  const previousSubject = subjectSelect.value;
-  subjectSelect.innerHTML = "";
+  document.getElementById("att-overall-bar").style.width =
+    Math.min(100, overall.percentage) + "%";
+
+  document.getElementById("att-overall-bar").style.background =
+    overall.percentage >= 75 ? "#4ade80" : "#fbbf24";
+
+  const cards = document.getElementById("att-subject-cards");
+  cards.innerHTML = "";
 
   if (!subjects.length) {
-    const option = document.createElement("option");
-    option.value = "";
-    option.textContent = "Add a subject first";
-    subjectSelect.appendChild(option);
-  } else {
-    subjects.forEach(subject => {
-      const option = document.createElement("option");
-      option.value = subject.id;
-      option.textContent = subject.name +
-        (subject.code ? " (" + subject.code + ")" : "");
-      subjectSelect.appendChild(option);
-    });
-
-    if (subjects.some(s => s.id === previousSubject)) {
-      subjectSelect.value = previousSubject;
-    }
-  }
-
-  const summary = document.getElementById("att-subject-summary");
-  summary.innerHTML = "";
-
-  if (!subjects.length) {
-    summary.textContent = "No subjects added yet.";
+    const empty = document.createElement("div");
+    empty.className = "item";
+    empty.textContent =
+      "No subjects yet. Add a subject and enter your current class totals.";
+    cards.appendChild(empty);
   }
 
   subjects.forEach(subject => {
     const subjectRecords = records.filter(
       r => r.subjectId === subject.id
     );
-    const stats = attStats(subjectRecords);
+
+    const stats = attStats(subject, subjectRecords);
 
     const card = document.createElement("div");
     card.className = "item";
+    card.style.cssText =
+      "padding:17px;margin:12px 0;border:1px solid #315078;" +
+      "background:linear-gradient(145deg,#142b4a,#0d1b30);";
 
+    const top = document.createElement("div");
+    top.style.cssText =
+      "display:flex;justify-content:space-between;gap:10px;";
+
+    const title = document.createElement("div");
     const heading = document.createElement("h3");
-    heading.textContent = subject.name +
-      (subject.code ? " • " + subject.code : "");
+    heading.textContent = subject.name;
 
-    const percentage = document.createElement("p");
-    percentage.textContent = stats.percentage.toFixed(2) + "% attendance";
+    const count = document.createElement("small");
+    count.textContent =
+      stats.present + " / " + stats.total + " classes attended";
 
-    const count = document.createElement("p");
-    count.textContent = stats.present + " attended out of " +
-      stats.total + " counted classes";
+    title.append(heading, count);
+
+    const percent = document.createElement("strong");
+    percent.textContent = stats.percentage.toFixed(2) + "%";
+    percent.style.cssText =
+      "font-size:22px;color:" +
+      (stats.percentage >= 75 ? "#4ade80" : "#fbbf24");
+
+    top.append(title, percent);
+
+    const track = document.createElement("div");
+    track.style.cssText =
+      "height:7px;background:#ffffff25;border-radius:20px;" +
+      "overflow:hidden;margin:14px 0;";
+
+    const fill = document.createElement("div");
+    fill.style.cssText =
+      "height:100%;width:" + Math.min(100, stats.percentage) +
+      "%;background:" +
+      (stats.percentage >= 75 ? "#4ade80" : "#fbbf24");
+
+    track.appendChild(fill);
 
     const advice = document.createElement("p");
     advice.textContent = stats.advice;
+    advice.style.fontSize = "13px";
 
-    card.append(heading, percentage, count, advice);
-    summary.appendChild(card);
+    const actions = document.createElement("div");
+    actions.style.cssText =
+      "display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;";
+
+    function makeButton(label, color, action) {
+      const button = document.createElement("button");
+      button.textContent = label;
+      button.style.cssText =
+        "background:" + color + "!important;flex:1;" +
+        "min-width:90px;padding:10px!important;";
+      button.onclick = action;
+      return button;
+    }
+
+    actions.append(
+      makeButton("✓ PRESENT", "#16834a",
+        () => attMark(subject.id, "present")),
+      makeButton("✕ ABSENT", "#a83c48",
+        () => attMark(subject.id, "absent")),
+      makeButton("EDIT", "#344967",
+        () => attEditSubject(subject.id)),
+      makeButton("DELETE", "#71343d",
+        () => attDeleteSubject(subject.id))
+    );
+
+    card.append(top, track, advice, actions);
+    cards.appendChild(card);
   });
 
   const filter = document.getElementById("att-history-filter");
-  const previousFilter = filter.value;
+  const previous = filter.value;
+
   filter.innerHTML = "";
 
-  const allOption = document.createElement("option");
-  allOption.value = "";
-  allOption.textContent = "All subjects";
-  filter.appendChild(allOption);
+  const all = document.createElement("option");
+  all.value = "";
+  all.textContent = "All subjects";
+  filter.appendChild(all);
 
   subjects.forEach(subject => {
     const option = document.createElement("option");
@@ -1280,8 +1384,8 @@ function attRender() {
     filter.appendChild(option);
   });
 
-  if (subjects.some(s => s.id === previousFilter)) {
-    filter.value = previousFilter;
+  if (subjects.some(s => s.id === previous)) {
+    filter.value = previous;
   }
 
   attRenderHistory();
@@ -1304,36 +1408,40 @@ function attRenderHistory() {
     );
 
   if (!filtered.length) {
-    history.textContent = "No attendance records yet.";
+    history.textContent = "No daily attendance entries yet.";
     return;
   }
 
   filtered.forEach(record => {
     const subject = subjects.find(s => s.id === record.subjectId);
+
     const row = document.createElement("div");
     row.className = "item";
+    row.style.cssText =
+      "display:flex;justify-content:space-between;align-items:center;" +
+      "gap:10px;flex-wrap:wrap;";
 
-    const details = document.createElement("p");
-    details.textContent =
+    const detail = document.createElement("span");
+    detail.textContent =
       (subject ? subject.name : "Unknown subject") +
-      " • " + record.date + " • " +
-      record.status.toUpperCase();
+      " • " + record.date +
+      " • " + record.status.toUpperCase();
 
-    const deleteButton = document.createElement("button");
-    deleteButton.textContent = "DELETE";
-    deleteButton.style.background = "#b94747";
-    deleteButton.onclick = () => attDeleteRecord(record.id);
+    const del = document.createElement("button");
+    del.textContent = "DELETE";
+    del.style.cssText =
+      "background:#71343d!important;padding:8px 12px!important;";
+    del.onclick = () => attDeleteRecord(record.id);
 
-    row.append(details, deleteButton);
+    row.append(detail, del);
     history.appendChild(row);
   });
 }
 
 function attDeleteRecord(id) {
-  if (!confirm("Delete this attendance record?")) return;
+  if (!confirm("Delete this attendance entry?")) return;
 
-  const records = attRead(ATT_RECORDS_KEY)
-    .filter(r => r.id !== id);
+  const records = attRead(ATT_RECORDS_KEY).filter(r => r.id !== id);
 
   if (attWrite(ATT_RECORDS_KEY, records)) {
     attRender();
@@ -1341,17 +1449,12 @@ function attDeleteRecord(id) {
 }
 
 function attInit() {
-  const dateInput = document.getElementById("att-date");
-
-  if (dateInput && !dateInput.value) {
-    dateInput.value = attToday();
-  }
-
   attRender();
 }
 
 attInit();
 
+  
 let lostPhotoFile = null;
 
 function previewLostPhoto() {
