@@ -1831,7 +1831,7 @@ async function loadTimetable() {
 
   if (error) {
     console.error("Timetable loading error:", error);
-    alert("Could not load your timetable.");
+    alert("Timetable error: " + error.message);
     return;
   }
 
