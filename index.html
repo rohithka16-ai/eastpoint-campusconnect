@@ -1781,6 +1781,15 @@ if (localStorage.getItem("campus-theme") === "light") {
 }
 
 </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/eastpoint-campusconnect/sw.js")
+      .then(reg => console.log("Service Worker registered:", reg.scope))
+      .catch(err => console.error("Service Worker error:", err));
+  });
+}
+  </script>
   <button id="theme-toggle" onclick="toggleTheme()">🌙</button>
 </body>
 </html>
