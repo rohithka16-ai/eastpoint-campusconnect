@@ -1027,22 +1027,46 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     show("password-reset");
   }
 });
-function show(id) {
-  document.querySelectorAll('main section').forEach(s => {
-    s.classList.add('hidden');
+
+let campusCurrentSection = "home";
+
+history.replaceState(
+  { ...(history.state || {}), campusSection: campusCurrentSection },
+  "",
+  location.href
+);
+
+function show(id, fromPopState = false) {
+  if (!fromPopState && id !== campusCurrentSection) {
+    history.pushState(
+      { campusSection: id },
+      "",
+      location.href
+    );
+  }
+
+  document.querySelectorAll("main section").forEach(section => {
+    section.classList.add("hidden");
   });
 
   const section = document.getElementById(id);
 
   if (section) {
-    section.classList.remove('hidden');
+    section.classList.remove("hidden");
+    campusCurrentSection = id;
   }
 
   document.body.classList.toggle(
-    'login-mode',
-    id === 'student-login'
+    "login-mode",
+    id === "student-login"
   );
 }
+
+window.addEventListener("popstate", event => {
+  const previousSection = event.state?.campusSection || "home";
+  show(previousSection, true);
+});
+
 async function updateStudentPassword() {
   const password = document.getElementById("new-password").value;
   const confirmPassword = document.getElementById("confirm-password").value;
