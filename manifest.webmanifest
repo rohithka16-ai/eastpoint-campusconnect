@@ -1,0 +1,20 @@
+{
+  "id": "/eastpoint-campusconnect/",
+  "name": "EastPoint CampusConnect",
+  "short_name": "CampusConnect",
+  "description": "East Point student campus community and services",
+  "start_url": "/eastpoint-campusconnect/",
+  "scope": "/eastpoint-campusconnect/",
+  "display": "standalone",
+  "background_color": "#07162f",
+  "theme_color": "#07162f",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://epcet.edu.in/wp-content/uploads/2023/09/epcetwhite.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
