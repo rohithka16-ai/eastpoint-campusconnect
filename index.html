@@ -928,7 +928,9 @@ let currentSession = null;
 
 function updateLoginStatus(session) {
   currentSession = session;
-
+if (session) {
+  setTimeout(() => loadTimetable(), 0);
+}
   const loginSection = document.getElementById("student-login");
 
   if (
@@ -1798,29 +1800,92 @@ function featureRender(key, listId, formatter) {
   });
 }
 
-// SMART TIMETABLE
-function addTimetable() {
+
+ // SMART TIMETABLE - ACCOUNT BASED
+
+let timetableData = [];
+
+function renderTimetable() {
+  const list = document.getElementById("tt-list");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  timetableData.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "item";
+    row.textContent =
+      `${item.day} | ${item.time} | ${item.subject} | ${item.room || "Room not added"}`;
+    list.appendChild(row);
+  });
+}
+
+async function loadTimetable() {
+  if (!currentSession) return;
+
+  const { data, error } = await supabaseClient
+    .from("student_timetables")
+    .select("schedule")
+    .eq("user_id", currentSession.user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Timetable loading error:", error);
+    alert("Could not load your timetable.");
+    return;
+  }
+
+  timetableData = data?.schedule || [];
+  renderTimetable();
+}
+
+async function addTimetable() {
+  if (!currentSession) {
+    alert("Please log in first.");
+    return;
+  }
+
   const day = document.getElementById("tt-day").value;
   const subject = document.getElementById("tt-subject").value.trim();
   const time = document.getElementById("tt-time").value;
   const room = document.getElementById("tt-room").value.trim();
 
   if (!subject || !time) {
-    alert("Enter subject and class time");
+    alert("Enter subject and class time.");
     return;
   }
 
-  const data = featureRead("cc-timetable");
-  data.push({day, subject, time, room});
-  featureSave("cc-timetable", data);
+  const updatedSchedule = [
+    ...timetableData,
+    { day, subject, time, room }
+  ];
+
+  const { error } = await supabaseClient
+    .from("student_timetables")
+    .upsert({
+      user_id: currentSession.user.id,
+      schedule: updatedSchedule,
+      updated_at: new Date().toISOString()
+    }, {
+      onConflict: "user_id"
+    });
+
+  if (error) {
+    console.error("Timetable save error:", error);
+    alert("Could not save timetable: " + error.message);
+    return;
+  }
+
+  timetableData = updatedSchedule;
 
   document.getElementById("tt-subject").value = "";
   document.getElementById("tt-time").value = "";
   document.getElementById("tt-room").value = "";
 
-  featureRender("cc-timetable", "tt-list",
-    x => `${x.day} | ${x.time} | ${x.subject} | ${x.room}`);
+  renderTimetable();
+  alert("Class saved to your account!");
 }
+
 
 // ASSIGNMENT TRACKER
 function addAssignment() {
@@ -1998,8 +2063,7 @@ async function copyFeedback() {
 }
 
 // RESTORE SAVED FEATURE DATA
-featureRender("cc-timetable", "tt-list",
-  x => `${x.day} | ${x.time} | ${x.subject} | ${x.room}`);
+
 
 featureRender("cc-assignments", "as-list",
   x => `${x.name} | ${x.subject} | Due: ${x.date}`);
