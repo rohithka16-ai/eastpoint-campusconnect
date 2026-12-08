@@ -711,24 +711,67 @@ style="width:280px;max-width:85%;height:auto;margin-bottom:12px;"><h1>EastPoint 
 
 </section>
   
+
 <section id="timetable" class="card hidden">
-<h2>🗓️ Smart Timetable</h2>
-<p>Organise your weekly class schedule.</p>
-<label>Day</label>
-<select id="tt-day">
-<option>Monday</option><option>Tuesday</option>
-<option>Wednesday</option><option>Thursday</option>
-<option>Friday</option><option>Saturday</option>
-</select>
-<label>Subject</label>
-<input id="tt-subject" placeholder="Subject name">
-<label>Class time</label>
-<input id="tt-time" type="time">
-<label>Room</label>
-<input id="tt-room" placeholder="Room number">
-<button onclick="addTimetable()">ADD CLASS</button>
-<div id="tt-list"></div>
+  <h2>🗓️ Smart Timetable</h2>
+  <p>Upload your class timetable and let CampusConnect read it.</p>
+
+  <h3>📷 Upload your timetable</h3>
+
+  <input
+    type="file"
+    id="tt-photo"
+    accept="image/*"
+    onchange="previewTimetablePhoto(event)"
+  >
+
+  <img
+    id="tt-photo-preview"
+    style="display:none;max-width:100%;max-height:300px;margin-top:15px;border-radius:12px;"
+    alt="Timetable preview"
+  >
+
+  <button onclick="recognizeTimetable()">
+    RECOGNIZE TIMETABLE
+  </button>
+
+  <p id="tt-ocr-status"></p>
+
+  <label>Recognized text — review before saving</label>
+  <textarea
+    id="tt-ocr-text"
+    rows="10"
+    placeholder="Recognized timetable text will appear here..."
+  ></textarea>
+
+  <hr>
+
+  <h3>➕ Add class manually</h3>
+
+  <label>Day</label>
+  <select id="tt-day">
+    <option>Monday</option>
+    <option>Tuesday</option>
+    <option>Wednesday</option>
+    <option>Thursday</option>
+    <option>Friday</option>
+    <option>Saturday</option>
+  </select>
+
+  <label>Subject</label>
+  <input id="tt-subject" placeholder="Subject name">
+
+  <label>Class time</label>
+  <input id="tt-time" type="time">
+
+  <label>Room</label>
+  <input id="tt-room" placeholder="Room number">
+
+  <button onclick="addTimetable()">ADD CLASS</button>
+
+  <div id="tt-list"></div>
 </section>
+
 
 <section id="assignments" class="card hidden">
 <h2>📝 Assignment Tracker</h2>
@@ -891,6 +934,7 @@ style="width:280px;max-width:85%;height:auto;margin-bottom:12px;"><h1>EastPoint 
   </section>
 </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
   const SUPABASE_URL = "https://ozobdpdnufhfokzemobq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_dh1BR3_8yfYG9ApM5XsZ-A_XQvFMNU7";
@@ -1818,6 +1862,66 @@ function renderTimetable() {
       `${item.day} | ${item.time} | ${item.subject} | ${item.room || "Room not added"}`;
     list.appendChild(row);
   });
+}
+
+let timetablePhotoFile = null;
+
+function previewTimetablePhoto(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    return;
+  }
+
+  timetablePhotoFile = file;
+
+  const preview = document.getElementById("tt-photo-preview");
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+
+  document.getElementById("tt-ocr-status").textContent =
+    "Photo selected. Ready to recognize.";
+}
+
+async function recognizeTimetable() {
+  if (!timetablePhotoFile) {
+    alert("Please upload your timetable photo first.");
+    return;
+  }
+
+  const status = document.getElementById("tt-ocr-status");
+  const output = document.getElementById("tt-ocr-text");
+
+  try {
+    status.textContent = "Reading timetable... Please wait.";
+    output.value = "";
+
+    const result = await Tesseract.recognize(
+      timetablePhotoFile,
+      "eng",
+      {
+        logger: function(message) {
+          if (message.status === "recognizing text") {
+            status.textContent =
+              "Recognizing text: " +
+              Math.round(message.progress * 100) + "%";
+          }
+        }
+      }
+    );
+
+    output.value = result.data.text;
+
+    status.textContent =
+      "Recognition complete! Review the extracted text.";
+  } catch (error) {
+    console.error("OCR error:", error);
+    status.textContent =
+      "Recognition failed: " + error.message;
+  }
 }
 
 async function loadTimetable() {
