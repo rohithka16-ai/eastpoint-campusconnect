@@ -929,7 +929,13 @@ let currentSession = null;
 function updateLoginStatus(session) {
   currentSession = session;
 
-  if (session) {
+  const loginSection = document.getElementById("student-login");
+
+  if (
+    session &&
+    loginSection &&
+    !loginSection.classList.contains("hidden")
+  ) {
     show("home");
   }
 }
