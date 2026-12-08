@@ -11,10 +11,16 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "https://epcet.edu.in/wp-content/uploads/2023/09/epcetwhite.png",
-      "sizes": "any",
+      "src": "campusconnect-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "campusconnect-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
