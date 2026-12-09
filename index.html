@@ -1300,6 +1300,9 @@ function attStats(subject, records) {
   return { present, total, percentage, advice };
 }
 
+
+let attLastMark = null;
+
 function attMark(id, status) {
   if (!["present", "absent"].includes(status)) return;
 
@@ -1317,9 +1320,11 @@ function attMark(id, status) {
   });
 
   if (attWrite(ATT_RECORDS_KEY, records)) {
+    attLastMark = { id, status };
     attRender();
   }
 }
+
 
 function attRender() {
   const subjects = attRead(ATT_SUBJECTS_KEY);
@@ -1438,7 +1443,34 @@ function attRender() {
       makeButton("DELETE", "#71343d",
         () => attDeleteSubject(subject.id))
     );
+if (attLastMark && attLastMark.id === subject.id) {
+  const feedback = document.createElement("div");
 
+  const isPresent = attLastMark.status === "present";
+
+  feedback.textContent = isPresent
+    ? "✓ PRESENT MARKED"
+    : "✕ ABSENT MARKED";
+
+  feedback.style.cssText =
+    "margin-top:12px;padding:12px;border-radius:10px;" +
+    "text-align:center;font-weight:bold;" +
+    "color:" + (isPresent ? "#4ade80" : "#fca5a5") + ";" +
+    "background:" + (isPresent ? "#14532d55" : "#7f1d1d55") + ";";
+
+  card.appendChild(feedback);
+
+  card.animate([
+    { transform: "scale(1)" },
+    { transform: "scale(1.025)" },
+    { transform: "scale(1)" }
+  ], {
+    duration: 500,
+    easing: "ease-out"
+  });
+
+  attLastMark = null;
+}
     card.append(top, track, advice, actions);
     cards.appendChild(card);
   });
