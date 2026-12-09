@@ -1970,7 +1970,7 @@ async function recognizeTimetable() {
       "Recognition failed: " + error.message;
   }
 }
-
+async function loadTimetable() {
   if (!currentSession) return;
 
   const { data, error } = await supabaseClient
