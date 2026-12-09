@@ -987,6 +987,12 @@ let currentSession = null;
 
 function updateLoginStatus(session) {
   currentSession = session;
+  if (session) {
+  attLoadFromCloud(session);
+} else {
+  attCloudReady = false;
+  attCloudUserId = null;
+}
 if (session) {
   setTimeout(() => loadTimetable(), 0);
 }
@@ -1182,11 +1188,125 @@ function attRead(key) {
 function attWrite(key, data) {
   try {
     localStorage.setItem(key, JSON.stringify(data));
-    return true;
+attQueueCloudSave();
+return true;
   } catch (e) {
     alert("Could not save attendance on this device.");
     return false;
   }
+}
+
+let attCloudReady = false;
+let attCloudUserId = null;
+let attCloudLoadPromise = null;
+let attCloudSaveQueue = Promise.resolve();
+
+async function attLoadFromCloud(session) {
+  const userId = session?.user?.id;
+
+  if (!userId) {
+    attCloudReady = false;
+    attCloudUserId = null;
+    return;
+  }
+
+  if (attCloudUserId === userId && attCloudReady) return;
+
+  if (attCloudLoadPromise) {
+    await attCloudLoadPromise;
+    if (attCloudUserId === userId && attCloudReady) return;
+  }
+
+  attCloudReady = false;
+
+  const task = (async () => {
+    const { data, error } = await supabaseClient
+      .from("student_attendance")
+      .select("subjects, records")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Attendance loading error:", error);
+      alert("Could not load attendance: " + error.message);
+      return;
+    }
+
+    if (data) {
+      localStorage.setItem(
+        ATT_SUBJECTS_KEY,
+        JSON.stringify(data.subjects || [])
+      );
+
+      localStorage.setItem(
+        ATT_RECORDS_KEY,
+        JSON.stringify(data.records || [])
+      );
+    } else {
+      const subjects = attRead(ATT_SUBJECTS_KEY);
+      const records = attRead(ATT_RECORDS_KEY);
+
+      const { error: migrationError } = await supabaseClient
+        .from("student_attendance")
+        .insert({
+          user_id: userId,
+          subjects: subjects,
+          records: records,
+          updated_at: new Date().toISOString()
+        });
+
+      if (migrationError) {
+        console.error("Attendance migration error:", migrationError);
+        alert("Attendance migration failed: " + migrationError.message);
+        return;
+      }
+    }
+
+    attCloudUserId = userId;
+    attCloudReady = true;
+    attRender();
+  })();
+
+  attCloudLoadPromise = task;
+
+  try {
+    await task;
+  } finally {
+    if (attCloudLoadPromise === task) {
+      attCloudLoadPromise = null;
+    }
+  }
+}
+
+function attQueueCloudSave() {
+  const userId = currentSession?.user?.id;
+
+  if (!attCloudReady || !userId || userId !== attCloudUserId) {
+    return;
+  }
+
+  const subjects = attRead(ATT_SUBJECTS_KEY);
+  const records = attRead(ATT_RECORDS_KEY);
+
+  attCloudSaveQueue = attCloudSaveQueue.then(async () => {
+    if (!attCloudReady || currentSession?.user?.id !== userId) {
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from("student_attendance")
+      .upsert({
+        user_id: userId,
+        subjects: subjects,
+        records: records,
+        updated_at: new Date().toISOString()
+      });
+
+    if (error) {
+      console.error("Attendance cloud save error:", error);
+      alert("Attendance cloud save failed: " + error.message);
+    }
+  });
 }
 
 function attToday() {
@@ -1572,7 +1692,11 @@ function attDeleteRecord(id) {
 }
 
 function attInit() {
-  attRender();
+  if (currentSession) {
+    attLoadFromCloud(currentSession);
+  } else {
+    attRender();
+  }
 }
 
 attInit();
