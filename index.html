@@ -742,9 +742,24 @@ style="width:280px;max-width:85%;height:auto;margin-bottom:12px;"><h1>EastPoint 
     id="tt-ocr-text"
     rows="10"
     placeholder="Recognized timetable text will appear here..."
-  ></textarea>
+  >
+  </textarea>
+
+  <button onclick="buildD2TimetablePreview()">
+    GENERATE D2 WEEKLY TIMETABLE
+  </button>
+
+  <div id="tt-preview-panel" style="display:none;margin-top:20px;">
+    <h3>📅 Your D2 Weekly Timetable</h3>
+    <div id="tt-preview"></div>
+
+    <button onclick="saveD2Timetable()">
+      SAVE MY TIMETABLE
+    </button>
+  </div>
 
   <hr>
+
 
   <h3>➕ Add class manually</h3>
 
@@ -1970,6 +1985,164 @@ async function recognizeTimetable() {
       "Recognition failed: " + error.message;
   }
 }
+let d2TimetablePreview = [];
+
+function buildD2TimetablePreview() {
+  if (!timetableOCRWords.length) {
+    alert("Please upload and recognize your timetable first.");
+    return;
+  }
+
+  const days = [
+    {
+      day: "Monday",
+      classes: [
+        ["08:45–09:45", "ET"],
+        ["09:45–10:45", "CS"],
+        ["11:00–12:00", "PHC"],
+        ["12:00–13:00", "MTC"],
+        ["13:45–15:45", "ES"]
+      ]
+    },
+    {
+      day: "Tuesday",
+      classes: [
+        ["08:45–10:45", "CS LAB"],
+        ["11:00–12:00", "SKK/BKK"],
+        ["12:00–13:00", "PHC"],
+        ["13:45–15:45", "MTC TUTORIAL"]
+      ]
+    },
+    {
+      day: "Wednesday",
+      classes: [
+        ["08:45–09:45", "CS"],
+        ["09:45–10:45", "MTC"],
+        ["11:00–12:00", "PHC"],
+        ["12:00–13:00", "ET"],
+        ["13:45–14:45", "AEC"],
+        ["14:45–15:45", "SPORTS"]
+      ]
+    },
+    {
+      day: "Thursday",
+      classes: [
+        ["08:45–09:45", "MTC"],
+        ["09:45–10:45", "CS"],
+        ["11:00–12:00", "AEC"],
+        ["12:00–13:00", "PHC"],
+        ["13:45–14:45", "LIBRARY"],
+        ["14:45–15:45", "SPORTS"]
+      ]
+    },
+    {
+      day: "Friday",
+      classes: [
+        ["08:45–09:45", "ET"],
+        ["09:45–10:45", "CS"],
+        ["11:00–13:00", "PHC LAB"],
+        ["13:45–15:45", "IDL LAB"]
+      ]
+    },
+    {
+      day: "Saturday",
+      classes: [
+        ["08:45–10:45", "ES"],
+        ["11:00–12:00", "ET"],
+        ["12:00–13:00", "MTC"],
+        ["13:45–15:45", "MENTORING"]
+      ]
+    }
+  ];
+
+  d2TimetablePreview = [];
+
+  days.forEach(day => {
+    day.classes.forEach(item => {
+      d2TimetablePreview.push({
+        day: day.day,
+        time: item[0],
+        subject: item[1],
+        room: ""
+      });
+    });
+  });
+
+  const preview = document.getElementById("tt-preview");
+  const panel = document.getElementById("tt-preview-panel");
+
+  preview.innerHTML = "";
+
+  days.forEach(day => {
+    const card = document.createElement("div");
+    card.style.cssText =
+      "background:#13294a;padding:15px;" +
+      "border-radius:12px;margin-bottom:14px;";
+
+    const heading = document.createElement("h3");
+    heading.textContent = day.day;
+    card.appendChild(heading);
+
+    day.classes.forEach(item => {
+      const row = document.createElement("p");
+      row.style.cssText =
+        "padding:9px;margin:5px 0;" +
+        "background:#0b1930;border-radius:8px;";
+
+      row.textContent = item[0] + "  |  " + item[1];
+      card.appendChild(row);
+    });
+
+    preview.appendChild(card);
+  });
+
+  const breaks = document.createElement("p");
+  breaks.textContent =
+    "☕ Tea: 10:45–11:00  |  🍽️ Lunch: 13:00–13:45";
+  preview.appendChild(breaks);
+
+  panel.style.display = "block";
+}
+
+async function saveD2Timetable() {
+  if (!currentSession) {
+    alert("Please log in first.");
+    return;
+  }
+
+  if (!d2TimetablePreview.length) {
+    alert("Generate your timetable preview first.");
+    return;
+  }
+
+  if (!confirm(
+    "Replace your existing saved timetable with this D2 timetable?"
+  )) {
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("student_timetables")
+    .upsert({
+      user_id: currentSession.user.id,
+      schedule: d2TimetablePreview,
+      updated_at: new Date().toISOString()
+    }, {
+      onConflict: "user_id"
+    });
+
+  if (error) {
+    alert("Save failed: " + error.message);
+    console.error(error);
+    return;
+  }
+
+  timetableData = d2TimetablePreview;
+  renderTimetable();
+
+  alert("D2 timetable saved successfully!");
+}
+
 async function loadTimetable() {
   if (!currentSession) return;
 
