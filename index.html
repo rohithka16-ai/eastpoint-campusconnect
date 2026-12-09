@@ -1918,6 +1918,9 @@ function previewTimetablePhoto(event) {
     "Photo selected. Ready to recognize.";
 }
 
+
+let timetableOCRWords = [];
+
 async function recognizeTimetable() {
   if (!timetablePhotoFile) {
     alert("Please upload your timetable photo first.");
@@ -1928,8 +1931,9 @@ async function recognizeTimetable() {
   const output = document.getElementById("tt-ocr-text");
 
   try {
-    status.textContent = "Reading timetable... Please wait.";
+    status.textContent = "Reading timetable...";
     output.value = "";
+    timetableOCRWords = [];
 
     const result = await Tesseract.recognize(
       timetablePhotoFile,
@@ -1938,17 +1942,28 @@ async function recognizeTimetable() {
         logger: function(message) {
           if (message.status === "recognizing text") {
             status.textContent =
-              "Recognizing text: " +
+              "Recognizing: " +
               Math.round(message.progress * 100) + "%";
           }
         }
       }
     );
 
+    timetableOCRWords = result.data.words.map(word => ({
+      text: word.text,
+      confidence: word.confidence,
+      x0: word.bbox.x0,
+      y0: word.bbox.y0,
+      x1: word.bbox.x1,
+      y1: word.bbox.y1
+    }));
+
     output.value = result.data.text;
 
     status.textContent =
-      "Recognition complete! Review the extracted text.";
+      "OCR complete! " +
+      timetableOCRWords.length +
+      " words captured with positions.";
   } catch (error) {
     console.error("OCR error:", error);
     status.textContent =
@@ -1956,7 +1971,6 @@ async function recognizeTimetable() {
   }
 }
 
-async function loadTimetable() {
   if (!currentSession) return;
 
   const { data, error } = await supabaseClient
