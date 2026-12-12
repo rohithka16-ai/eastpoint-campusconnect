@@ -2682,6 +2682,236 @@ body.light-mode .item {
 body.light-mode header {
   background: #ffffff;
 }
+  /* CAMPUSCONNECT AURA DESIGN */
+
+:root {
+  --aura-bg: #f5f6fc;
+  --aura-white: #ffffff;
+  --aura-ink: #20213d;
+  --aura-muted: #777b98;
+  --aura-purple: #6858e8;
+  --aura-border: #e9e9f3;
+  --aura-shadow: 0 12px 32px rgba(38,35,91,.07);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body:not(.auth-locked) {
+  background: var(--aura-bg) !important;
+  color: var(--aura-ink) !important;
+  font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+}
+
+header {
+  background: linear-gradient(125deg,#171832,#30265f) !important;
+  padding: 30px 18px !important;
+  box-shadow: 0 8px 28px rgba(20,20,60,.12);
+}
+
+header h1 {
+  font-size: clamp(25px,5vw,35px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -1px;
+}
+
+header p {
+  color: #d0cafa !important;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,.94) !important;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--aura-border);
+  padding: 12px !important;
+  gap: 9px !important;
+}
+
+nav button {
+  background: #f0efff !important;
+  color: #5146bb !important;
+  border: 1px solid #e5e2ff !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
+  padding: 11px 16px !important;
+}
+
+button {
+  border: none !important;
+  border-radius: 13px !important;
+  background: linear-gradient(135deg,#7668f4,#5749d5) !important;
+  color: white !important;
+  font-weight: 700 !important;
+  padding: 13px 19px !important;
+  box-shadow: 0 5px 15px rgba(104,88,232,.18);
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+main {
+  max-width: 1080px !important;
+  padding: 24px 17px !important;
+}
+
+.card {
+  background: var(--aura-white) !important;
+  color: var(--aura-ink) !important;
+  border: 1px solid var(--aura-border) !important;
+  border-radius: 22px !important;
+  padding: 24px !important;
+  box-shadow: var(--aura-shadow) !important;
+  margin-bottom: 22px !important;
+}
+  /* TYPOGRAPHY */
+
+h1, h2, h3, h4 {
+  letter-spacing: -.6px;
+}
+
+h2 {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+/* FORM INPUTS */
+
+input, select, textarea {
+  background: #fafaff !important;
+  color: #20213d !important;
+  border: 1px solid #e3e3f0 !important;
+  border-radius: 13px !important;
+  padding: 14px !important;
+  font-size: 15px !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #7668f4 !important;
+  box-shadow: 0 0 0 4px rgba(118,104,244,.12);
+  outline: none;
+}
+
+/* LIST ITEMS */
+
+.item {
+  background: #fafaff !important;
+  color: #292943 !important;
+  border: 1px solid #e9e9f3 !important;
+  border-radius: 15px !important;
+  padding: 16px !important;
+}
+
+/* STUDENT DASHBOARD */
+
+#student-dashboard {
+  background: linear-gradient(145deg,#f0eeff,#faf9ff) !important;
+  color: #20213d !important;
+  border-radius: 20px;
+}
+
+#student-dashboard h2 {
+  color: #20213d !important;
+  font-size: 30px !important;
+}
+
+#student-dashboard h3 {
+  color: #282747 !important;
+}
+
+#student-dashboard p {
+  color: #777b98 !important;
+}
+
+#student-dashboard > div:last-child > div {
+  background: #ffffff !important;
+  color: #282747 !important;
+  border: 1px solid #e9e6ff !important;
+  border-radius: 19px !important;
+  box-shadow: 0 8px 24px rgba(57,48,120,.07);
+  transition: transform .2s ease;
+}
+
+/* CAMPUS HERO */
+
+#home > div[style*="min-height:470px"] {
+  border-radius: 24px !important;
+  box-shadow: 0 15px 35px rgba(15,20,50,.16);
+}
+
+/* LOGIN */
+
+#student-login,
+#password-reset {
+  border-radius: 24px !important;
+}
+
+/* THEME BUTTON */
+
+#theme-toggle {
+  border-radius: 16px !important;
+}
+
+/* MOBILE */
+
+@media (max-width:600px) {
+  main {
+    padding: 14px 11px !important;
+  }
+
+  .card {
+    padding: 18px !important;
+    border-radius: 19px !important;
+  }
+
+  nav {
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+  }
+
+  nav button {
+    flex-shrink: 0;
+    padding: 11px 14px !important;
+    font-size: 12px;
+  }
+
+  #student-dashboard {
+    padding: 20px 15px !important;
+  }
+
+  #student-dashboard h2 {
+    font-size: 26px !important;
+  }
+
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(104,88,232,.35);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+  }
+}
 </style>
 
 <script>
