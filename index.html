@@ -370,64 +370,109 @@ small {
     ENTER CAMPUS →
   </button>
 </div>
-<header>
-<img src="https://epcet.edu.in/wp-content/uploads/2023/09/epcetwhite.png"
-alt="East Point College Logo"
-style="width:280px;max-width:85%;height:auto;margin-bottom:12px;"><h1>EastPoint CampusConnect</h1>
-<p>East Point College of Engineering and Technology</p>
+
+<header style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:22px 28px;background:linear-gradient(120deg,#101b35,#1d3765);border:1px solid #34496d;border-radius:18px;margin-bottom:22px;">
+  <div style="display:flex;align-items:center;gap:15px;">
+    <img src="https://epcet.edu.in/wp-content/uploads/2023/09/epcetwhite.png"
+         alt="East Point Logo"
+         style="width:65px;height:65px;object-fit:contain;">
+    <div>
+      <h1 style="margin:0;color:white;font-size:25px;">CampusConnect</h1>
+      <p style="margin:6px 0 0;color:#a9bddb;font-size:12px;">EAST POINT • STUDENT PORTAL</p>
+    </div>
+  </div>
+  <span style="padding:9px 15px;background:#203e60;color:#9edfc8;border-radius:30px;font-size:12px;">● Campus Portal</span>
 </header>
-<nav>
-<button onclick="show('home')">Home</button>
-<button onclick="show('attendance')">Attendance</button>
-<button onclick="show('lost')">Lost & Found</button>
-  <button onclick="show('student-login')">Student Login</button>
+
+<nav style="display:flex;gap:10px;flex-wrap:wrap;padding:12px;background:#111e34;border:1px solid #293b59;border-radius:14px;margin-bottom:25px;">
+  <button onclick="show('home')">⌂ Home</button>
+  <button onclick="show('attendance')">▤ Attendance</button>
+  <button onclick="show('lost')">⌕ Lost & Found</button>
+  <button onclick="show('student-login')">♙ Student Login</button>
 </nav>
+
 <main>
 
 <section id="home" class="card cc-home">
 
-  <section class="cc-dashboard">
-    <div class="cc-welcome">
-      <div>
-        <p class="cc-eyebrow">STUDENT DASHBOARD</p>
-        <h2>Welcome back, Student! 👋</h2>
-        <p id="dashboard-email">Your campus, all in one place.</p>
-      </div>
-      <span class="cc-active">● Active Student</span>
+<section class="cc-dashboard-v2">
+
+  <div class="cc-dash-top">
+    <div>
+      <p class="cc-v2-eyebrow">EAST POINT • STUDENT PORTAL</p>
+      <h2>Welcome back, Student <span>✦</span></h2>
+      <p id="dashboard-email">Your campus life, organised in one place.</p>
     </div>
-
-    <h3 class="cc-section-heading">Quick Actions</h3>
-
-    <div class="cc-quick-grid">
-      <article class="cc-quick cc-blue">
-        <span class="cc-icon">▥</span>
-        <h3>Attendance</h3>
-        <p>Track your attendance</p>
-        <button onclick="show('attendance')">View →</button>
-      </article>
-
-      <article class="cc-quick cc-amber">
-        <span class="cc-icon">📚</span>
-        <h3>Assignments</h3>
-        <p>Stay on top of your tasks</p>
-        <button onclick="show('assignments')">Check Tasks →</button>
-      </article>
-
-      <article class="cc-quick cc-green">
-        <span class="cc-icon">▦</span>
-        <h3>Timetable</h3>
-        <p>View your class schedule</p>
-        <button onclick="show('timetable')">View Schedule →</button>
-      </article>
-
-      <article class="cc-quick cc-violet">
-        <span class="cc-icon">🎓</span>
-        <h3>SGPA Calculator</h3>
-        <p>Calculate your semester GPA</p>
-        <button onclick="show('cgpa')">Calculate →</button>
-      </article>
+    <div class="cc-v2-status">
+      <span></span> CAMPUS CONNECTED
     </div>
-  </section>
+  </div>
+
+  <div class="cc-v2-section-title">
+    <div>
+      <p class="cc-v2-eyebrow">YOUR OVERVIEW</p>
+      <h3>Student Workspace</h3>
+    </div>
+    <span>LIVE CAMPUS</span>
+  </div>
+
+  <div class="cc-v2-grid">
+
+    <article class="cc-v2-card cc-v2-attendance">
+      <div class="cc-v2-card-icon">▥</div>
+      <p class="cc-v2-label">ACADEMICS</p>
+      <h3>Attendance Tracker</h3>
+      <p>Monitor your subject attendance and stay above the required 75%.</p>
+      <button onclick="show('attendance')">OPEN ATTENDANCE ↗</button>
+    </article>
+
+    <article class="cc-v2-card cc-v2-timetable">
+      <div class="cc-v2-card-icon">◷</div>
+      <p class="cc-v2-label">YOUR SCHEDULE</p>
+      <h3>Smart Timetable</h3>
+      <p>Check your weekly class schedule and upcoming sessions.</p>
+      <button onclick="show('timetable')">VIEW TIMETABLE ↗</button>
+    </article>
+
+    <article class="cc-v2-card cc-v2-assignments">
+      <div class="cc-v2-card-icon">▤</div>
+      <p class="cc-v2-label">STUDY PLANNER</p>
+      <h3>Assignments</h3>
+      <p>Keep your academic tasks organised and accessible.</p>
+      <button onclick="show('assignments')">VIEW TASKS ↗</button>
+    </article>
+
+    <article class="cc-v2-card cc-v2-sgpa">
+      <div class="cc-v2-card-icon">✧</div>
+      <p class="cc-v2-label">PERFORMANCE</p>
+      <h3>SGPA Calculator</h3>
+      <p>Calculate and review your semester grade point average.</p>
+      <button onclick="show('cgpa')">CALCULATE SGPA ↗</button>
+    </article>
+
+  </div>
+
+  <div class="cc-v2-bottom-grid">
+
+    <article class="cc-v2-panel">
+      <p class="cc-v2-eyebrow">CAMPUS LIFE</p>
+      <h3>Explore your campus</h3>
+      <p>Discover student services, resources and campus information.</p>
+      <button onclick="document.getElementById('campus-services').scrollIntoView({behavior:'smooth'})">
+        EXPLORE SERVICES ↗
+      </button>
+    </article>
+
+    <article class="cc-v2-panel">
+      <p class="cc-v2-eyebrow">STAY CONNECTED</p>
+      <h3>Notices & Events</h3>
+      <p>Explore campus activities and student updates.</p>
+      <button onclick="show('events')">VIEW CAMPUS EVENTS ↗</button>
+    </article>
+
+  </div>
+
+</section> 
 
   <section class="cc-hero">
     <img src="https://epcet.edu.in/wp-content/uploads/2024/03/epcet_home_img6.png" alt="East Point campus">
@@ -3215,6 +3260,285 @@ main {
   }
 }
 
+/* ===== CAMPUSCONNECT — NEW UI FOUNDATION ===== */
+
+:root {
+  --ui-bg: #080f1e;
+  --ui-panel: #111d32;
+  --ui-card: #172640;
+  --ui-border: rgba(160, 185, 225, 0.13);
+  --ui-text: #f3f6ff;
+  --ui-muted: #9aabc5;
+  --ui-accent: #648cff;
+  --ui-radius: 18px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ui-bg) !important;
+  color: var(--ui-text) !important;
+  font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+}
+
+header {
+  background: var(--ui-panel) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ui-border) !important;
+  box-shadow: none !important;
+}
+
+main {
+  max-width: 1200px !important;
+  padding: 24px !important;
+}
+
+.card {
+  background: var(--ui-panel) !important;
+  border: 1px solid var(--ui-border) !important;
+  border-radius: var(--ui-radius) !important;
+  box-shadow: 0 12px 35px rgba(0,0,0,.18) !important;
+}
+
+button {
+  background: var(--ui-accent) !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+  transition: transform .2s ease, opacity .2s ease !important;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: .9;
+}
+
+input, select, textarea {
+  background: #0b172a !important;
+  color: var(--ui-text) !important;
+  border: 1px solid var(--ui-border) !important;
+  border-radius: 11px !important;
+}
+
+.item {
+  background: var(--ui-card) !important;
+  border: 1px solid var(--ui-border) !important;
+  border-radius: 14px !important;
+}
+
+p, small, label {
+  color: var(--ui-muted);
+}
+
+@media (max-width: 700px) {
+  main {
+    padding: 14px !important;
+  }
+}
+/* CAMPUSCONNECT — NEW DASHBOARD DESIGN */
+
+.cc-dashboard-v2 {
+  background: linear-gradient(145deg, #101b35, #172849 55%, #101a30) !important;
+  border: 1px solid rgba(135, 165, 255, .2) !important;
+  border-radius: 26px !important;
+  padding: 30px !important;
+  color: #f4f7ff !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25) !important;
+}
+
+.cc-dash-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.cc-v2-eyebrow {
+  color: #8faeff !important;
+  font-size: 10px !important;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.cc-dash-top h2 {
+  color: white !important;
+  font-size: clamp(24px, 4vw, 34px);
+  margin: 12px 0;
+}
+
+.cc-dash-top h2 span {
+  color: #9b8cff;
+}
+
+.cc-dash-top > div > p:last-child {
+  color: #aebbd4 !important;
+  font-size: 13px;
+}
+
+.cc-v2-status {
+  background: rgba(48, 211, 157, .1);
+  color: #68e6bd;
+  border: 1px solid rgba(48, 211, 157, .25);
+  border-radius: 30px;
+  padding: 10px 15px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.cc-v2-status span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #54e6b2;
+  margin-right: 7px;
+}
+
+.cc-v2-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 30px 0 18px;
+}
+
+.cc-v2-section-title h3 {
+  color: white !important;
+  font-size: 21px;
+  margin: 7px 0;
+}
+
+.cc-v2-section-title > span {
+  color: #a9b9d9;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.cc-v2-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cc-v2-card {
+  position: relative;
+  overflow: hidden;
+  padding: 22px;
+  min-width: 0;
+  border-radius: 19px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.055);
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.cc-v2-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(153,174,255,.5);
+}
+
+.cc-v2-card-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  font-size: 25px;
+  background: rgba(255,255,255,.1);
+  color: white;
+}
+
+.cc-v2-label {
+  color: #9eb4e8 !important;
+  font-size: 9px !important;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-top: 19px;
+}
+
+.cc-v2-card h3 {
+  color: white !important;
+  font-size: 19px;
+  margin: 8px 0;
+}
+
+.cc-v2-card > p:not(.cc-v2-label) {
+  color: #b0bdd4 !important;
+  font-size: 12px;
+  line-height: 1.7;
+  min-height: 42px;
+}
+
+.cc-v2-card button,
+.cc-v2-panel button {
+  background: #536ff0 !important;
+  color: white !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  padding: 12px 15px !important;
+  margin-top: 12px;
+  font-size: 10px !important;
+  font-weight: 800;
+  letter-spacing: .6px;
+  box-shadow: none !important;
+}
+
+.cc-v2-attendance .cc-v2-card-icon { color: #83b9ff; }
+.cc-v2-timetable .cc-v2-card-icon { color: #70e5ce; }
+.cc-v2-assignments .cc-v2-card-icon { color: #ffc77d; }
+.cc-v2-sgpa .cc-v2-card-icon { color: #c6a4ff; }
+
+.cc-v2-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.cc-v2-panel {
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(103,123,190,.12);
+  border: 1px solid rgba(145,165,225,.15);
+}
+
+.cc-v2-panel h3 {
+  color: white !important;
+  margin: 10px 0;
+}
+
+.cc-v2-panel > p:not(.cc-v2-eyebrow) {
+  color: #b0bdd4 !important;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 650px) {
+  .cc-dashboard-v2 {
+    padding: 19px !important;
+    border-radius: 20px !important;
+  }
+
+  .cc-v2-grid,
+  .cc-v2-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cc-v2-card,
+  .cc-v2-panel {
+    padding: 18px;
+  }
+
+  .cc-v2-card > p:not(.cc-v2-label) {
+    min-height: auto;
+  }
+}
 </style>
 
 <script>
