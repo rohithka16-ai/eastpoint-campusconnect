@@ -383,177 +383,83 @@ style="width:280px;max-width:85%;height:auto;margin-bottom:12px;"><h1>EastPoint 
   <button onclick="show('student-login')">Student Login</button>
 </nav>
 <main>
-<section id="home" class="card" style="padding:0;overflow:hidden;">
-<!-- STUDENT DASHBOARD -->
-<div id="student-dashboard" style="padding:24px 20px;background:#081426;">
 
-  <div style="margin-bottom:20px;">
-    <p style="color:#70aaff;font-size:12px;letter-spacing:2px;margin:0;">
-      STUDENT DASHBOARD
-    </p>
-    <h2 style="margin:8px 0;font-size:28px;">
-      Welcome back 👋
-    </h2>
-    <p id="dashboard-email" style="color:#a9c5ed;margin:0;">
-      Student
-    </p>
-  </div>
+<section id="home" class="card cc-home">
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;">
-
-    <div style="background:#13294a;padding:18px;border-radius:16px;border:1px solid #29466d;">
-      <div style="font-size:28px;">📊</div>
-      <h3 style="margin:8px 0;">Attendance</h3>
-      <p style="color:#a9c5ed;margin:0;">Track your attendance</p>
-      <button onclick="show('attendance')">VIEW →</button>
-    </div>
-
-    <div style="background:#13294a;padding:18px;border-radius:16px;border:1px solid #29466d;">
-      <div style="font-size:28px;">📚</div>
-      <h3 style="margin:8px 0;">Assignments</h3>
-      <p style="color:#a9c5ed;margin:0;">Check your assignments</p>
-      <button onclick="show('assignments')">VIEW →</button>
-    </div>
-
-    <div style="background:#13294a;padding:18px;border-radius:16px;border:1px solid #29466d;">
-      <div style="font-size:28px;">🗓️</div>
-      <h3 style="margin:8px 0;">Timetable</h3>
-      <p style="color:#a9c5ed;margin:0;">View your classes</p>
-      <button onclick="show('timetable')">VIEW →</button>
-    </div>
-
-    <div style="background:#13294a;padding:18px;border-radius:16px;border:1px solid #29466d;">
-      <div style="font-size:28px;">🎓</div>
-      <h3 style="margin:8px 0;">SGPA</h3>
-      <p style="color:#a9c5ed;margin:0;">Calculate your SGPA</p>
-      <button onclick="show('cgpa')">CALCULATE →</button>
-    </div>
-
-  </div>
-</div>
-  <!-- CINEMATIC HERO -->
-  <div style="position:relative;min-height:470px;display:flex;align-items:flex-end;overflow:hidden;border-radius:18px;background:#061329;">
-
-    <img
-      src="https://epcet.edu.in/wp-content/uploads/2024/03/epcet_home_img6.png"
-      alt="East Point campus students"
-      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-
-    <div style="position:absolute;inset:0;background:linear-gradient(0deg,#020817 2%,rgba(3,12,30,.85) 40%,rgba(3,12,30,.12) 100%);"></div>
-
-    <div style="position:relative;z-index:2;padding:28px;color:white;">
-      <p style="letter-spacing:4px;font-size:11px;color:#9fc5ff;">
-        EAST POINT • STUDENT HUB
-      </p>
-
-      <h1 style="font-size:clamp(34px,8vw,52px);line-height:1.1;margin:15px 0;">
-        MORE THAN<br>A CAMPUS.
-        <span style="color:#70aaff;">A COMMUNITY.</span>
-      </h1>
-
-      <p style="font-size:15px;color:#d5e2f5;line-height:1.7;">
-        Your campus. Your connections. Your journey starts here.
-      </p>
-
-      <button onclick="document.getElementById('campus-services').scrollIntoView({behavior:'smooth'})"
-        style="margin-top:20px;">
-        EXPLORE CAMPUS →
-      </button>
-    </div>
-  </div>
-
-  <!-- CAMPUS SERVICES -->
-  <div id="campus-services" style="padding:24px 5px;">
-
-    <p style="letter-spacing:3px;color:#82b4ff;font-size:11px;">
-      EVERYTHING IN ONE PLACE
-    </p>
-
-    <h2 style="font-size:28px;">Explore Campus Services</h2>
-
-    <div style="display:flex;flex-wrap:wrap;gap:15px;">
-
-      <div style="flex:1;min-width:210px;padding:20px;border-radius:15px;background:#1b2e4e;">
-        <h3>📊 Attendance</h3>
-        <p>Track your attendance percentage easily.</p>
-        <button onclick="show('attendance')">OPEN ATTENDANCE →</button>
+  <section class="cc-dashboard">
+    <div class="cc-welcome">
+      <div>
+        <p class="cc-eyebrow">STUDENT DASHBOARD</p>
+        <h2>Welcome back, Student! 👋</h2>
+        <p id="dashboard-email">Your campus, all in one place.</p>
       </div>
-
-      <div style="flex:1;min-width:210px;padding:20px;border-radius:15px;background:#1b2e4e;">
-        <h3>🔎 Lost & Found</h3>
-        <p>Report lost items and discover found items.</p>
-        <button onclick="show('lost')">OPEN LOST & FOUND →</button>
-      </div>
-<div style="flex:1;min-width:210px;padding:20px;border-radius:15px;background:#1b2e4e;">
-<h3>🗓️ Smart Timetable</h3>
-<p>Organise your weekly class schedule.</p>
-<button onclick="show('timetable')">OPEN TIMETABLE →</button>
-</div>
-
-<div style="flex:1;min-width:210px;padding:20px;border-radius:15px;background:#1b2e4e;">
-<h3>📝 Assignment Tracker</h3>
-<p>Manage assignments and deadlines.</p>
-<button onclick="show('assignments')">OPEN TRACKER →</button>
-</div>
-
-<div style="flex:1;min-width:210px;padding:20px;border-radius:15px;background:#1b2e4e;">
-<h3>📚 Notes Hub</h3>
-<p>Save subject notes and study links.</p>
-<button onclick="show('notes')">OPEN NOTES →</button>
-</div>
-
-<div style="flex:1;min-width:210px;padding:20px;border-radius:15px;background:#1b2e4e;">
-<h3>🎓 SGPA Calculator</h3>
-<p>Calculate your semester grade points.</p>
-<button onclick="show('cgpa')">CALCULATE →</button>
-</div>
-
-<div style="flex:1;min-width:210px;padding:20px;border-radius:15px;background:#1b2e4e;">
-<h3>📢 Notice Board</h3>
-<p>Campus announcements and updates.</p>
-<button onclick="show('notices')">VIEW NOTICES →</button>
-</div>
-
-<div style="flex:1;min-width:210px;padding:20px;border-radius:15px;background:#1b2e4e;">
-<h3>🎉 Events & Clubs</h3>
-<p>Keep track of campus events.</p>
-<button onclick="show('events')">EXPLORE →</button>
-</div>
-
-<div style="flex:1;min-width:210px;padding:20px;border-radius:15px;background:#1b2e4e;">
-<h3>📍 Campus Map</h3>
-<p>Find your way to the college.</p>
-<button onclick="show('campus-map')">OPEN MAP →</button>
-</div>
-
-<div style="flex:1;min-width:210px;padding:20px;border-radius:15px;background:#1b2e4e;">
-<h3>🚌 Transport Guide</h3>
-<p>Plan your journey to campus.</p>
-<button onclick="show('transport')">PLAN JOURNEY →</button>
-</div>
-
-<div style="flex:1;min-width:210px;padding:20px;border-radius:15px;background:#1b2e4e;">
-<h3>🤖 AI Study Assistant</h3>
-<p>Your future learning companion.</p>
-<button onclick="show('ai-study')">OPEN ASSISTANT →</button>
-</div>
-
-<div style="flex:1;min-width:210px;padding:20px;border-radius:15px;background:#1b2e4e;">
-<h3>💬 Student Feedback</h3>
-<p>Share suggestions and ideas.</p>
-<button onclick="show('feedback')">GIVE FEEDBACK →</button>
-</div>
+      <span class="cc-active">● Active Student</span>
     </div>
 
-    <p style="margin-top:25px;font-size:12px;color:#9aaecb;">
-      Independent student project — not an official college service.
-    </p>
+    <h3 class="cc-section-heading">Quick Actions</h3>
 
-  </div>
+    <div class="cc-quick-grid">
+      <article class="cc-quick cc-blue">
+        <span class="cc-icon">▥</span>
+        <h3>Attendance</h3>
+        <p>Track your attendance</p>
+        <button onclick="show('attendance')">View →</button>
+      </article>
+
+      <article class="cc-quick cc-amber">
+        <span class="cc-icon">📚</span>
+        <h3>Assignments</h3>
+        <p>Stay on top of your tasks</p>
+        <button onclick="show('assignments')">Check Tasks →</button>
+      </article>
+
+      <article class="cc-quick cc-green">
+        <span class="cc-icon">▦</span>
+        <h3>Timetable</h3>
+        <p>View your class schedule</p>
+        <button onclick="show('timetable')">View Schedule →</button>
+      </article>
+
+      <article class="cc-quick cc-violet">
+        <span class="cc-icon">🎓</span>
+        <h3>SGPA Calculator</h3>
+        <p>Calculate your semester GPA</p>
+        <button onclick="show('cgpa')">Calculate →</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="cc-hero">
+    <img src="https://epcet.edu.in/wp-content/uploads/2024/03/epcet_home_img6.png" alt="East Point campus">
+    <div class="cc-hero-content">
+      <p>EAST POINT • STUDENT COMMUNITY</p>
+      <h2>MORE THAN A CAMPUS.<br>A COMMUNITY.</h2>
+      <p>Your campus. Your connections.<br>Your journey starts here.</p>
+      <button onclick="document.getElementById('campus-services').scrollIntoView({behavior:'smooth'})">Explore Campus →</button>
+    </div>
+  </section>
+
+  <section id="campus-services" class="cc-services">
+    <p class="cc-eyebrow">EVERYTHING IN ONE PLACE</p>
+    <h2>Campus Services</h2>
+    <p>Explore the tools and resources available on CampusConnect.</p>
+
+    <div class="cc-service-grid">
+      <article class="cc-service"><span>🔎</span><div><h3>Lost & Found</h3><p>Find lost belongings.</p><button onclick="show('lost')">Open →</button></div></article>
+      <article class="cc-service"><span>📝</span><div><h3>Assignments</h3><p>Manage deadlines.</p><button onclick="show('assignments')">Open →</button></div></article>
+      <article class="cc-service"><span>📁</span><div><h3>Notes Hub</h3><p>Save study resources.</p><button onclick="show('notes')">Open →</button></div></article>
+      <article class="cc-service"><span>📢</span><div><h3>Notice Board</h3><p>Campus announcements.</p><button onclick="show('feedback')">View →</button></div></article>
+      <article class="cc-service"><span>🎉</span><div><h3>Events & Clubs</h3><p>Discover campus events.</p><button onclick="show('events')">Explore →</button></div></article>
+      <article class="cc-service"><span>📍</span><div><h3>Campus Map</h3><p>Find your way around.</p><button onclick="show('campus-map')">Open →</button></div></article>
+      <article class="cc-service"><span>🚌</span><div><h3>Transport Guide</h3><p>Plan your journey.</p><button onclick="show('transport')">Plan →</button></div></article>
+      <article class="cc-service"><span>🤖</span><div><h3>AI Study Assistant</h3><p>Your learning companion.</p><button onclick="show('ai-study')">Open →</button></div></article>
+      <article class="cc-service"><span>💬</span><div><h3>Student Feedback</h3><p>Share your suggestions.</p><button onclick="show('feedback')">Give Feedback →</button></div></article>
+    </div>
+
+    <p class="cc-footer-note">Independent student project — not an official college service.</p>
+  </section>
+
 </section>
-
-
-
 <section id="attendance" class="card hidden">
   <p style="color:#70aaff;letter-spacing:3px;font-size:11px;">CAMPUSCONNECT • ACADEMIC TRACKER</p>
   <h2 style="font-size:29px;">My Attendance</h2>
@@ -564,10 +470,10 @@ style="width:280px;max-width:85%;height:auto;margin-bottom:12px;"><h1>EastPoint 
     <h2 id="att-overall-percent" style="font-size:42px;margin:8px 0;color:white;">0.00%</h2>
     <p id="att-overall-count">0 attended out of 0 classes</p>
     <div style="height:8px;background:#ffffff30;border-radius:20px;overflow:hidden;margin:12px 0;">
-      <div id="att-overall-bar" style="height:100%;width:0%;background:#4ade80;"></div>
+      <div id="att-overall-bar" style=":100%;width:0%;background:#4ade80;"></div>
     </div>
     <p id="att-overall-advice"></p>
-  </div>
+  </div
 
   <h3>Your Subjects</h3>
   <p style="font-size:13px;">Mark Present or Absent after each class.</p>
@@ -3005,6 +2911,307 @@ textarea:focus-visible {
   *, *::before, *::after {
     scroll-behavior: auto !important;
     transition: none !important;
+  }
+}
+
+/* ===== CAMPUSCONNECT MODERN DASHBOARD ===== */
+
+:root {
+  --cc-ink: #17243b;
+  --cc-muted: #718096;
+  --cc-purple: #5146d8;
+  --cc-border: #e6eaf2;
+}
+
+body {
+  background: #f4f6fb !important;
+  color: var(--cc-ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+}
+
+header {
+  background: linear-gradient(120deg, #172b50, #40328c) !important;
+  color: white !important;
+  padding: 28px 20px !important;
+}
+
+header h1, header p {
+  color: white !important;
+}
+
+nav {
+  background: rgba(255,255,255,.96) !important;
+  border-bottom: 1px solid var(--cc-border);
+  padding: 12px 18px !important;
+  gap: 10px !important;
+}
+
+nav button {
+  background: #f1f0ff !important;
+  color: #4b43b8 !important;
+  border: 1px solid #e4e1ff !important;
+  border-radius: 30px !important;
+  padding: 12px 18px !important;
+  box-shadow: none !important;
+}
+
+main {
+  max-width: 1120px !important;
+  margin: auto !important;
+  padding: 28px 18px !important;
+}
+
+.cc-home {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.cc-dashboard {
+  background: white;
+  border: 1px solid var(--cc-border);
+  border-radius: 26px;
+  padding: 26px;
+  box-shadow: 0 8px 30px rgba(31,45,80,.05);
+}
+
+.cc-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.cc-eyebrow {
+  color: #8585a5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.cc-welcome h2 {
+  color: var(--cc-ink);
+  font-size: clamp(23px, 4vw, 34px);
+  margin: 8px 0;
+}
+
+.cc-welcome p:not(.cc-eyebrow) {
+  color: var(--cc-muted);
+}
+
+.cc-active {
+  background: #e9f8ef;
+  color: #18834b;
+  border-radius: 30px;
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cc-section-heading {
+  color: var(--cc-ink);
+  margin-bottom: 16px;
+}
+
+.cc-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cc-quick {
+  padding: 20px;
+  border-radius: 19px;
+  border: 1px solid var(--cc-border);
+  min-width: 0;
+}
+
+.cc-quick h3 {
+  color: var(--cc-ink);
+  margin: 12px 0 7px;
+}
+
+.cc-quick p {
+  color: var(--cc-muted);
+  margin: 0 0 15px;
+}
+
+.cc-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.8);
+  font-size: 23px;
+}
+
+.cc-blue { background: #eef5ff; }
+.cc-amber { background: #fff6e7; }
+.cc-green { background: #eaf8f1; }
+.cc-violet { background: #f4efff; }
+
+.cc-quick button,
+.cc-service button {
+  background: var(--cc-purple) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 11px !important;
+  padding: 10px 16px !important;
+  box-shadow: none !important;
+}
+
+.cc-hero {
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+  border-radius: 24px;
+  margin: 22px 0 32px;
+  background: #172b50;
+}
+
+.cc-hero img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  display: block;
+}
+
+.cc-hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(20px, 5vw, 42px);
+  color: white;
+  background: linear-gradient(90deg, rgba(10,20,45,.88), rgba(10,20,45,.15));
+}
+
+.cc-hero-content p,
+.cc-hero-content h2 {
+  color: white !important;
+  max-width: 480px;
+}
+
+.cc-hero-content h2 {
+  font-size: clamp(25px, 5vw, 38px);
+  margin: 10px 0;
+}
+
+.cc-hero-content button {
+  background: #6254e8 !important;
+  color: white !important;
+  border-radius: 12px !important;
+}
+
+.cc-services {
+  background: white;
+  border: 1px solid var(--cc-border);
+  border-radius: 25px;
+  padding: 28px;
+}
+
+.cc-services h2 {
+  color: var(--cc-ink);
+  margin: 8px 0;
+}
+
+.cc-services > p:not(.cc-eyebrow) {
+  color: var(--cc-muted);
+}
+
+.cc-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.cc-service {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  padding: 17px;
+  background: #fafbff;
+  border: 1px solid var(--cc-border);
+  border-radius: 17px;
+  min-width: 0;
+}
+
+.cc-service > span {
+  font-size: 25px;
+}
+
+.cc-service h3 {
+  color: var(--cc-ink);
+  font-size: 16px;
+  margin: 3px 0 7px;
+}
+
+.cc-service p {
+  color: var(--cc-muted);
+  font-size: 13px;
+}
+
+.cc-footer-note {
+  color: #8993a6;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 25px;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 650px) {
+  main {
+    padding: 15px 11px !important;
+  }
+
+  .cc-dashboard,
+  .cc-services {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .cc-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .cc-quick {
+    padding: 14px;
+  }
+
+  .cc-quick h3 {
+    font-size: 16px;
+  }
+
+  .cc-quick p {
+    font-size: 13px;
+  }
+
+  .cc-quick button {
+    font-size: 12px;
+    padding: 9px 11px !important;
+  }
+
+  .cc-hero,
+  .cc-hero img {
+    min-height: 260px;
+    height: 260px;
+  }
+
+  .cc-service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-welcome {
+    align-items: flex-start;
   }
 }
 
