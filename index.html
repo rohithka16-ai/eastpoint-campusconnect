@@ -881,45 +881,59 @@ style="width:280px;max-width:85%;height:auto;margin-bottom:12px;"><h1>EastPoint 
        src="https://epcet.edu.in/wp-content/uploads/2023/09/epcetwhite.png"
        alt="East Point Logo">
 
-  <h2>Welcome to CampusConnect</h2>
+  <h2>CampusConnect Account</h2>
 
-  <p>Your campus. Your connections. Your journey starts here.</p>
+  <div id="logged-in-panel" style="display:none;background:#123b2c;border:1px solid #22c55e;padding:20px;border-radius:14px;margin-top:20px;">
 
-  <label>Student Email</label>
-  <input type="email" id="student-email"
-         placeholder="Enter your student email">
+    <h3 style="color:#4ade80;">✓ You are logged in</h3>
+    <p style="color:#d1fae5;">Your account is active.</p>
+    <p id="logged-in-email" style="color:white;word-break:break-all;"></p>
 
-  <label>Password</label>
-  <input type="password" id="student-password"
-         placeholder="Enter your password">
+    <button onclick="show('home')">GO TO DASHBOARD →</button>
 
-  <button onclick="studentSignIn()">SIGN IN →</button>
-  <button onclick="studentForgotPassword()"
-        style="background:transparent !important;
-        border:1px solid #5475a5 !important;
-        box-shadow:none !important;">
-  FORGOT PASSWORD?
-</button>
-  <button onclick="toggleStudentPassword()"
-          style="background:#334d75;">
-    SHOW PASSWORD
+    <button onclick="studentSignOut()" style="background:#a83245;margin-top:10px;">
+      LOG OUT
+    </button>
+
+  </div>
+
+  <div id="login-form">
+
+    <p>Sign in to access your student account.</p>
+
+    <label>Student Email</label>
+    <input type="email" id="student-email"
+           placeholder="Enter your student email">
+
+    <label>Password</label>
+    <input type="password" id="student-password"
+           placeholder="Enter your password">
+
+    <button onclick="studentSignIn()">SIGN IN →</button>
+
+    <button onclick="studentForgotPassword()"
+            style="background:transparent;border:1px solid #5475a5;">
+      FORGOT PASSWORD?
+    </button>
+
+    <button onclick="toggleStudentPassword()"
+            style="background:#334d75;">
+      SHOW PASSWORD
+    </button>
+
+    <button onclick="studentSignUp()"
+            style="background:#176b52;">
+      CREATE ACCOUNT
+    </button>
+
+    <p id="auth-message" style="margin-top:15px;"></p>
+
+  </div>
+
+  <button onclick="show('home')"
+          style="background:#263c5e;margin-top:15px;">
+    ← BACK TO CAMPUS
   </button>
-
-  <button onclick="studentSignUp()"
-          style="background:#176b52;">
-    CREATE ACCOUNT
-  </button>
-
-  <p id="auth-message" style="margin-top:15px;"></p>
-  <button
-  onclick="show('home')"
-  style="background:#263c5e !important;border:1px solid #5475a5 !important;"
->
-  ← BACK TO CAMPUS
-</button>
-  <p style="font-size:12px;margin-top:20px;">
-    EAST POINT • STUDENT COMMUNITY
-  </p>
 
 </section>
   <section id="password-reset" class="card hidden">
@@ -987,15 +1001,30 @@ let currentSession = null;
 
 function updateLoginStatus(session) {
   currentSession = session;
+
+  const loginForm = document.getElementById("login-form");
+  const loggedInPanel = document.getElementById("logged-in-panel");
+  const loggedInEmail = document.getElementById("logged-in-email");
+
   if (session) {
-  attLoadFromCloud(session);
-} else {
-  attCloudReady = false;
-  attCloudUserId = null;
-}
-if (session) {
-  setTimeout(() => loadTimetable(), 0);
-}
+    if (loginForm) loginForm.style.display = "none";
+    if (loggedInPanel) loggedInPanel.style.display = "block";
+
+    if (loggedInEmail) {
+      loggedInEmail.textContent = session.user.email || "Student account";
+    }
+
+    attLoadFromCloud(session);
+    setTimeout(() => loadTimetable(), 0);
+
+  } else {
+    if (loginForm) loginForm.style.display = "block";
+    if (loggedInPanel) loggedInPanel.style.display = "none";
+
+    attCloudReady = false;
+    attCloudUserId = null;
+  }
+
   const loginSection = document.getElementById("student-login");
 
   if (
