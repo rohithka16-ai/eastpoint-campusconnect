@@ -2600,9 +2600,17 @@ function renderBookSellerArea() {
       <label>Contact Number</label>
       <input id="sell-book-phone" type="tel" placeholder="Phone number">
 
-      <label>Book Photo URL (optional)</label>
-      <input id="sell-book-photo" type="url" placeholder="Photo URL">
+      <label>Upload Book Photo (optional)</label>
+<input
+  id="sell-book-photo-file"
+  type="file"
+  accept="image/*"
+>
 
+<img
+  id="book-photo-preview"
+  style="display:none;max-width:180px;margin-top:10px;border-radius:12px;"
+>
       <button onclick="publishBook()">PUBLISH BOOK</button>
     </div>
   `;
