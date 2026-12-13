@@ -850,7 +850,7 @@ small {
     <p>Loading books...</p>
   </div>
 
-  <div class="item" style="padding:18px;margin-top:20px;">
+  <div id="book-login-prompt" class="item" style="padding:18px;margin-top:20px;">
     <h3>Want to sell or buy a book?</h3>
     <p>Sign in to publish a book or contact its seller.</p>
     <button onclick="show('student-login')">
@@ -2541,6 +2541,231 @@ featureRender("cc-grades", "sg-list",
 
 featureRender("cc-events", "ev-list",
   x => `${x.name} | ${x.date} | ${x.venue}`);
+  
+function bookMessage(message, error = false) {
+  const box = document.getElementById("book-message");
+  if (!box) return;
+  box.textContent = message;
+  box.style.color = error ? "#ff8b8b" : "#7ee2a8";
+}
+
+function renderBookSellerArea() {
+  const area = document.getElementById("book-seller-area");
+  const prompt = area?.previousElementSibling;
+  if (!area) return;
+
+  if (!currentSession) {
+    area.innerHTML = "";
+    if (prompt) prompt.style.display = "block";
+    return;
+  }
+
+  if (prompt) prompt.style.display = "none";
+
+  area.innerHTML = `
+    <div class="item" style="padding:18px;margin-top:20px;">
+      <h3>📚 Publish Your Book</h3>
+
+      <label>Book Title</label>
+      <input id="sell-book-title" placeholder="Book title">
+
+      <label>Author</label>
+      <input id="sell-book-author" placeholder="Author">
+
+      <label>Subject</label>
+      <input id="sell-book-subject" placeholder="Subject">
+
+      <label>Edition</label>
+      <input id="sell-book-edition" placeholder="Edition">
+
+      <label>Condition</label>
+      <select id="sell-book-condition">
+        <option>Like New</option>
+        <option>Good</option>
+        <option>Used</option>
+      </select>
+
+      <label>Selling Price (₹)</label>
+      <input id="sell-book-price" type="number" min="0">
+
+      <label>Original Price (₹)</label>
+      <input id="sell-book-original" type="number" min="0">
+
+      <label>Description</label>
+      <textarea id="sell-book-description"></textarea>
+
+      <label>Your Name</label>
+      <input id="sell-book-name" placeholder="Your name">
+
+      <label>Contact Number</label>
+      <input id="sell-book-phone" type="tel" placeholder="Phone number">
+
+      <label>Book Photo URL (optional)</label>
+      <input id="sell-book-photo" type="url" placeholder="Photo URL">
+
+      <button onclick="publishBook()">PUBLISH BOOK</button>
+    </div>
+  `;
+}
+
+async function loadBookListings() {
+  const list = document.getElementById("book-public-list");
+  if (!list) return;
+
+  list.textContent = "Loading books...";
+
+  const { data, error } = await supabaseClient
+    .from("book_listings")
+    .select("id,user_id,book_title,author,subject,edition,book_condition,price,description,photo_url,seller_name,status,created_at")
+    .eq("status", "available")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = "Error loading books: " + error.message;
+    return;
+  }
+
+  window.bookListings = data || [];
+  renderBookListings();
+}
+
+function renderBookListings() {
+  const list = document.getElementById("book-public-list");
+  if (!list) return;
+
+  const search = (
+    document.getElementById("book-search")?.value || ""
+  ).toLowerCase();
+
+  const books = (window.bookListings || []).filter(book =>
+    [book.book_title, book.author, book.subject]
+      .some(value => (value || "").toLowerCase().includes(search))
+  );
+
+  list.innerHTML = "";
+
+  if (!books.length) {
+    list.textContent = "No available books found.";
+    return;
+  }
+
+  books.forEach(book => {
+    const card = document.createElement("div");
+    card.className = "item";
+    card.style.padding = "18px";
+    card.style.margin = "15px 0";
+
+    const title = document.createElement("h3");
+    title.textContent = book.book_title || "Untitled";
+    card.appendChild(title);
+
+    if (book.photo_url) {
+      const img = document.createElement("img");
+      img.src = book.photo_url;
+      img.alt = book.book_title || "Book photo";
+      img.style.maxWidth = "180px";
+      img.style.borderRadius = "12px";
+      card.appendChild(img);
+    }
+
+    [
+      "Author: " + (book.author || "Not provided"),
+      "Subject: " + (book.subject || "Not provided"),
+      "Edition: " + (book.edition || "Not provided"),
+      "Condition: " + (book.book_condition || "Not specified"),
+      "Price: ₹" + (book.price ?? "Not specified"),
+      "Seller: " + (book.seller_name || "Student")
+    ].forEach(value => {
+      const p = document.createElement("p");
+      p.textContent = value;
+      card.appendChild(p);
+    });
+
+    const description = document.createElement("p");
+    description.textContent = book.description || "";
+    card.appendChild(description);
+
+    const contact = document.createElement("button");
+    contact.textContent = "CONTACT SELLER";
+    contact.onclick = () => contactBookSeller(book.id);
+    card.appendChild(contact);
+
+    list.appendChild(card);
+  });
+}
+
+async function publishBook() {
+  if (!currentSession) {
+    bookMessage("Please log in first.", true);
+    show("student-login");
+    return;
+  }
+
+  const title = document.getElementById("sell-book-title").value.trim();
+  const author = document.getElementById("sell-book-author").value.trim();
+  const subject = document.getElementById("sell-book-subject").value.trim();
+  const priceInput = document.getElementById("sell-book-price").value;
+  const price = Number(priceInput);
+  const seller = document.getElementById("sell-book-name").value.trim();
+  const phone = document.getElementById("sell-book-phone").value.trim();
+
+  if (!title || !author || !subject || !seller || !phone ||
+      priceInput === "" || !Number.isFinite(price) || price < 0) {
+    bookMessage("Complete all required fields and enter a valid price.", true);
+    return;
+  }
+
+  bookMessage("Publishing book...");
+
+  const { error } = await supabaseClient
+    .from("book_listings")
+    .insert({
+      user_id: currentSession.user.id,
+      book_title: title,
+      author: author,
+      subject: subject,
+      edition: document.getElementById("sell-book-edition").value.trim(),
+      book_condition: document.getElementById("sell-book-condition").value,
+      price: price,
+      original_price: Number(document.getElementById("sell-book-original").value) || null,
+      description: document.getElementById("sell-book-description").value.trim(),
+      seller_name: seller,
+      seller_phone: phone,
+      photo_url: document.getElementById("sell-book-photo").value.trim() || null,
+      status: "available"
+    });
+
+  if (error) {
+    bookMessage("Publishing failed: " + error.message, true);
+    return;
+  }
+
+  bookMessage("Your book was published successfully!");
+  await loadBookListings();
+}
+
+async function contactBookSeller(bookId) {
+  if (!currentSession) {
+    alert("Please log in to contact the seller.");
+    show("student-login");
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("book_listings")
+    .select("seller_phone")
+    .eq("id", bookId)
+    .single();
+
+  if (error || !data || !data.seller_phone) {
+    alert("Could not retrieve seller contact details.");
+    return;
+  }
+
+  const phone = data.seller_phone.replace(/\D/g, "");
+  window.open("https://wa.me/" + phone, "_blank");
+}
+
 </script>
   
   <!-- CAMPUSCONNECT PET -->
