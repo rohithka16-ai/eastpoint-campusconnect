@@ -493,15 +493,14 @@ small {
     <p>Explore the tools and resources available on CampusConnect.</p>
 
     <div class="cc-service-grid">
-      <article class="cc-service"><span>🔎</span><div><h3>Lost & Found</h3><p>Find lost belongings.</p><button onclick="show('lost')">Open →</button></div></article>
-      <article class="cc-service"><span>📝</span><div><h3>Assignments</h3><p>Manage deadlines.</p><button onclick="show('assignments')">Open →</button></div></article>
+      
       <article class="cc-service"><span>📁</span><div><h3>Notes Hub</h3><p>Save study resources.</p><button onclick="show('notes')">Open →</button></div></article>
       <article class="cc-service"><span>📢</span><div><h3>Notice Board</h3><p>Campus announcements.</p><button onclick="show('feedback')">View →</button></div></article>
       <article class="cc-service"><span>🎉</span><div><h3>Events & Clubs</h3><p>Discover campus events.</p><button onclick="show('events')">Explore →</button></div></article>
-      <article class="cc-service"><span>📍</span><div><h3>Campus Map</h3><p>Find your way around.</p><button onclick="show('campus-map')">Open →</button></div></article>
+      
       <article class="cc-service"><span>🚌</span><div><h3>Transport Guide</h3><p>Plan your journey.</p><button onclick="show('transport')">Plan →</button></div></article>
       <article class="cc-service"><span>🤖</span><div><h3>AI Study Assistant</h3><p>Your learning companion.</p><button onclick="show('ai-study')">Open →</button></div></article>
-      <article class="cc-service"><span>💬</span><div><h3>Student Feedback</h3><p>Share your suggestions.</p><button onclick="show('feedback')">Give Feedback →</button></div></article>
+      
     </div>
 
     <p class="cc-footer-note">Independent student project — not an official college service.</p>
@@ -2918,6 +2917,64 @@ p, small, label {
     min-height: auto;
   }
 }
+  
+/* Compact Campus Services layout */
+.cc-services {
+  margin: 20px auto !important;
+  padding: 22px !important;
+  border-radius: 22px;
+}
+
+.cc-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.cc-service {
+  min-width: 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.cc-service h3 {
+  font-size: 16px;
+  margin: 10px 0 6px;
+}
+
+.cc-service p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cc-service button {
+  margin-top: 10px;
+  padding: 10px 13px;
+  font-size: 12px;
+}
+
+.cc-service > span {
+  font-size: 24px;
+  display: block;
+}
+
+@media (max-width: 420px) {
+  .cc-services {
+    padding: 15px !important;
+  }
+
+  .cc-service-grid {
+    gap: 10px;
+  }
+
+  .cc-service {
+    padding: 12px;
+  }
+}
+
 </style>
 
 <script>
