@@ -392,6 +392,7 @@ small {
   <button onclick="show('attendance')">▤ Attendance</button>
   <button onclick="show('lost')">⌕ Lost & Found</button>
   <button onclick="show('student-login')">♙ Student Login</button>
+  <button onclick="show('books')">📚 Book Marketplace</button>
 </nav>
 
 <main>
@@ -827,6 +828,44 @@ small {
 <textarea id="fb-message" rows="5" placeholder="Write your suggestion..."></textarea>
 <button onclick="copyFeedback()">COPY FEEDBACK</button>
 <p id="fb-result"></p>
+</section>
+  <section id="books" class="card hidden">
+
+  <h2>📚 Student Book Marketplace</h2>
+  <p>Buy and sell used textbooks with other students.</p>
+
+  <div class="item" style="padding:15px;margin:15px 0;">
+    <input
+      id="book-search"
+      type="search"
+      placeholder="Search by book title, author or subject"
+      oninput="renderBookListings()"
+    >
+    <button onclick="loadBookListings()">SEARCH / REFRESH</button>
+  </div>
+
+  <h3>Available Books</h3>
+
+  <div id="book-public-list">
+    <p>Loading books...</p>
+  </div>
+
+  <div class="item" style="padding:18px;margin-top:20px;">
+    <h3>Want to sell or buy a book?</h3>
+    <p>Sign in to publish a book or contact its seller.</p>
+    <button onclick="show('student-login')">
+      STUDENT LOGIN →
+    </button>
+  </div>
+
+  <div id="book-seller-area"></div>
+
+  <p id="book-message"></p>
+
+  <button onclick="show('home')">
+    ← BACK TO CAMPUS
+  </button>
+
 </section>
 <section id="student-login" class="card hidden">
 
