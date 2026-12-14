@@ -2702,6 +2702,7 @@ function renderBookListings() {
   });
 }
 
+
 async function publishBook() {
   if (!currentSession) {
     bookMessage("Please log in first.", true);
@@ -2716,6 +2717,7 @@ async function publishBook() {
   const price = Number(priceInput);
   const seller = document.getElementById("sell-book-name").value.trim();
   const phone = document.getElementById("sell-book-phone").value.trim();
+  const photoFile = document.getElementById("sell-book-photo-file").files[0];
 
   if (!title || !author || !subject || !seller || !phone ||
       priceInput === "" || !Number.isFinite(price) || price < 0) {
@@ -2723,34 +2725,68 @@ async function publishBook() {
     return;
   }
 
-  bookMessage("Publishing book...");
-
-  const { error } = await supabaseClient
-    .from("book_listings")
-    .insert({
-      user_id: currentSession.user.id,
-      book_title: title,
-      author: author,
-      subject: subject,
-      edition: document.getElementById("sell-book-edition").value.trim(),
-      book_condition: document.getElementById("sell-book-condition").value,
-      price: price,
-      original_price: Number(document.getElementById("sell-book-original").value) || null,
-      description: document.getElementById("sell-book-description").value.trim(),
-      seller_name: seller,
-      seller_phone: phone,
-      photo_url: document.getElementById("sell-book-photo").value.trim() || null,
-      status: "available"
-    });
-
-  if (error) {
-    bookMessage("Publishing failed: " + error.message, true);
+  if (photoFile && !photoFile.type.startsWith("image/")) {
+    bookMessage("Please select a valid image file.", true);
     return;
   }
 
-  bookMessage("Your book was published successfully!");
-  await loadBookListings();
+  bookMessage("Publishing book...");
+
+  try {
+    let photoUrl = null;
+
+    if (photoFile) {
+      const extension = photoFile.name.split(".").pop().toLowerCase();
+      const photoPath = `${currentSession.user.id}/${Date.now()}.${extension}`;
+
+      const { error: uploadError } = await supabaseClient.storage
+        .from("book-photos")
+        .upload(photoPath, photoFile, {
+          contentType: photoFile.type,
+          upsert: false
+        });
+
+      if (uploadError) {
+        throw new Error("Photo upload failed: " + uploadError.message);
+      }
+
+      const { data: photoData } = supabaseClient.storage
+        .from("book-photos")
+        .getPublicUrl(photoPath);
+
+      photoUrl = photoData.publicUrl;
+    }
+
+    const { error } = await supabaseClient
+      .from("book_listings")
+      .insert({
+        user_id: currentSession.user.id,
+        book_title: title,
+        author: author,
+        subject: subject,
+        edition: document.getElementById("sell-book-edition").value.trim(),
+        book_condition: document.getElementById("sell-book-condition").value,
+        price: price,
+        original_price: Number(document.getElementById("sell-book-original").value) || null,
+        description: document.getElementById("sell-book-description").value.trim(),
+        seller_name: seller,
+        seller_phone: phone,
+        photo_url: photoUrl,
+        status: "available"
+      });
+
+    if (error) {
+      throw new Error("Book saving failed: " + error.message);
+    }
+
+    bookMessage("Your book was published successfully!");
+    await loadBookListings();
+
+  } catch (error) {
+    bookMessage(error.message || "Something went wrong while publishing.", true);
+  }
 }
+
 
 async function contactBookSeller(bookId) {
   if (!currentSession) {
